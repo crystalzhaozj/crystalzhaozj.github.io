@@ -1,0 +1,136 @@
+/* Layout for the paper pages in writing/.
+   Desktop: a wide left margin holds the date (it stays in view while you read), the title and
+   italic lead sit to the right, and the body text runs in a narrower, indented column. */
+
+:root {
+  --paper: #fbfaf7;
+  --ink: #1d2321;
+  --muted: #5b6461;
+  --rule: #e3dfd6;
+  --accent: #2e5e4e;
+  --accent-soft: #e8efe9;
+  --heading: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --text: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --hang: 120px;      /* how far the lead and section headings sit left of the body text */
+}
+
+* { box-sizing: border-box; }
+
+.paper-page {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+.paper-page a { color: var(--accent); text-underline-offset: 3px; }
+
+/* ---------- Top and bottom navigation ---------- */
+.paper-nav, .paper-foot {
+  max-width: 1200px; margin: 0 auto; padding: 28px 40px;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  font-size: 0.88rem; font-weight: 500;
+}
+.paper-nav a, .paper-foot a { text-decoration: none; }
+.paper-home { color: var(--ink) !important; font-family: var(--heading); font-weight: 600; }
+.paper-back span { display: inline-block; transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+.paper-back:hover span { transform: translateX(-4px); }
+.paper-foot { margin-top: 96px; border-top: 1px solid var(--rule); padding-bottom: 56px; }
+
+/* ---------- The page grid ---------- */
+.paper {
+  max-width: 1200px; margin: 0 auto; padding: 0 40px;
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) var(--hang) minmax(0, 660px);
+  column-gap: 0;
+}
+
+.paper-title {
+  grid-column: 2 / 4; grid-row: 1;
+  margin: 72px 0 128px;
+  font-family: var(--heading); font-weight: 600;
+  font-size: clamp(1.9rem, 3.4vw, 2.9rem); line-height: 1.18; letter-spacing: -0.02em;
+}
+
+.paper-aside {
+  grid-column: 1; grid-row: 2 / 4;
+  align-self: start; position: sticky; top: 32px;
+  display: flex; flex-direction: column; gap: 6px;
+  padding-right: 32px;
+  font-size: 0.92rem;
+}
+.paper-aside time { font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+.paper-section { color: var(--muted); font-size: 0.82rem; }
+
+.paper-lead {
+  grid-column: 2 / 4; grid-row: 2;
+  margin: 0 0 56px;
+  font-style: italic; font-size: 1.32rem; line-height: 1.55;
+}
+
+.paper-body {
+  grid-column: 3; grid-row: 3;
+  font-size: 1.04rem; line-height: 1.72;
+}
+
+/* ---------- Body text ---------- */
+.paper-body p { margin: 0 0 1.4em; }
+.paper-body > p:first-of-type { text-indent: 2.2em; }
+.paper-body h2 {
+  margin: 3.2em 0 1.1em calc(-1 * var(--hang));
+  font-family: var(--heading); font-weight: 600; font-size: 1.15rem; line-height: 1.4;
+}
+.paper-body > h2:first-child { margin-top: 0; }
+.paper-body h3 {
+  margin: 2.2em 0 0.7em;
+  font-size: 1rem; font-weight: 600; color: var(--accent);
+}
+.paper-body ul, .paper-body ol { margin: 0 0 1.4em; padding-left: 1.4em; }
+.paper-body li { margin: 0 0 0.6em; }
+.paper-body li > ul { margin: 0.6em 0 0; }
+.paper-body blockquote {
+  margin: 0 0 2em; padding: 0 0 0 1.4em;
+  border-left: 2px solid var(--accent); color: var(--muted); font-style: italic;
+}
+.paper-body hr { border: 0; margin: 2.6em 0; text-align: center; }
+.paper-body hr::after { content: "·   ·   ·"; white-space: pre; color: var(--muted); letter-spacing: 0.2em; }
+.paper-body .note {
+  background: var(--accent-soft); border-radius: 8px; padding: 16px 20px;
+  font-size: 0.94rem; font-style: italic;
+}
+.paper-body a { overflow-wrap: anywhere; }
+
+/* Bibliography and footnotes: smaller, quieter */
+.paper-body .bib {
+  padding-left: 2em; text-indent: -2em;
+  color: var(--muted); font-size: 0.88rem; line-height: 1.6; margin-bottom: 0.9em;
+}
+.paper-body .fn-ref { line-height: 0; }
+.paper-body .fn-ref a { text-decoration: none; font-size: 0.72em; font-weight: 600; padding: 0 1px; }
+.paper-body .notes {
+  margin-top: 4em; padding-top: 0.5em; border-top: 1px solid var(--rule);
+  color: var(--muted); font-size: 0.86rem; line-height: 1.6;
+}
+.paper-body .notes h2 { margin-top: 1.6em; color: var(--ink); font-size: 1rem; }
+.paper-body .notes li { margin-bottom: 0.7em; }
+.paper-body .fn-back { text-decoration: none; }
+
+/* ---------- Smaller screens: one column ---------- */
+@media (max-width: 860px) {
+  .paper-nav, .paper-foot { padding: 20px 22px; }
+  .paper { grid-template-columns: minmax(0, 1fr); padding: 0 22px; }
+  .paper-title { grid-column: 1; grid-row: 1; margin: 28px 0 20px; }
+  .paper-aside {
+    grid-column: 1; grid-row: 2; position: static;
+    flex-direction: row; flex-wrap: wrap; gap: 4px 14px; padding: 0 0 22px;
+    margin-bottom: 26px; border-bottom: 1px solid var(--rule);
+  }
+  .paper-lead { grid-column: 1; grid-row: 3; font-size: 1.15rem; margin-bottom: 36px; }
+  .paper-body { grid-column: 1; grid-row: 4; font-size: 1rem; }
+  .paper-body h2 { margin-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paper-back span { transition: none; }
+  .paper-back:hover span { transform: none; }
+}

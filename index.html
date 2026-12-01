@@ -1,245 +1,2266 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Your Name | Information Architect & Researcher</title>
+  <title>Zijing (Crystal) Zhao</title>
+  <meta name="description"
+    content="Zijing (Crystal) Zhao — Data Science and Peace &amp; Justice student at Wellesley College researching participatory AI governance, AI literacy, and responsible computing.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+    rel="stylesheet">
+  <!-- Marks the page as JS-enabled before it paints, so sections start closed without a flash.
+       Without JavaScript every section simply stays open. -->
+  <script>document.documentElement.classList.add('js');</script>
   <style>
     :root {
-      --bg: #fafafa;
-      --text: #1a1a1a;
-      --muted: #666666;
-      --border: #e5e5e5;
-      --accent: #0055d4;
-      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --paper: #fbfaf7;
+      --ink: #1d2321;
+      --muted: #5b6461;
+      --rule: #e3dfd6;
+      --accent: #2e5e4e;
+      --accent-dark: #244b3e;
+      --accent-soft: #e8efe9;
+      --serif: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      /* headings */
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --ease: cubic-bezier(.2, .8, .2, 1);
     }
 
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #121212;
-        --text: #e0e0e0;
-        --muted: #a0a0a0;
-        --border: #2a2a2a;
-        --accent: #4d94ff;
-      }
+    * {
+      box-sizing: border-box;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
 
     body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: var(--font);
-      line-height: 1.6;
-      padding: 2rem 1rem;
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 680px;
-      margin: 0 auto;
-    }
-
-    header {
-      margin-bottom: 2.5rem;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 1.5rem;
-    }
-
-    h1 {
-      font-size: 1.75rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-    }
-
-    .subtitle {
-      color: var(--muted);
-      font-size: 1rem;
-      margin-top: 0.25rem;
-    }
-
-    nav {
-      margin-top: 1rem;
-      display: flex;
-      gap: 1rem;
-    }
-
-    nav a, .links a {
+    a {
       color: var(--accent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ---------- Header + star menu ---------- */
+    header.site {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(251, 250, 247, 0.92);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    header.site .wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 12px;
+      padding-bottom: 12px;
+    }
+
+    .brand {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: var(--ink);
       text-decoration: none;
-      font-size: 0.95rem;
+    }
+
+    .menu-toggle {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      background: none;
+      border: 1px solid transparent;
+      border-radius: 50%;
+      color: var(--accent);
+      cursor: pointer;
+      transition: transform .35s var(--ease), background-color .2s, border-color .2s;
+    }
+
+    .menu-toggle svg {
+      width: 24px;
+      height: 24px;
+      transition: transform .45s var(--ease);
+    }
+
+    .menu-toggle:hover {
+      transform: scale(1.12);
+      background: var(--accent-soft);
+    }
+
+    .menu-toggle:hover svg {
+      transform: rotate(45deg);
+    }
+
+    .menu-toggle[aria-expanded="true"] {
+      background: var(--accent-soft);
+      border-color: var(--rule);
+    }
+
+    .menu-toggle[aria-expanded="true"] svg {
+      transform: rotate(135deg);
+    }
+
+    .menu {
+      position: absolute;
+      right: 24px;
+      top: calc(100% + 8px);
+      min-width: 220px;
+      padding: 10px;
+      background: #fff;
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      box-shadow: 0 12px 32px rgba(29, 35, 33, 0.12);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px) scale(.97);
+      transform-origin: top right;
+      transition: opacity .2s ease, transform .25s var(--ease), visibility 0s linear .25s;
+    }
+
+    .menu.open {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      transition: opacity .2s ease, transform .25s var(--ease), visibility 0s;
+    }
+
+    .menu ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .menu a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      color: var(--ink);
+      text-decoration: none;
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-weight: 500;
+      transition: background-color .2s, transform .25s var(--ease), color .2s;
+    }
+
+    .menu a:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+      transform: translateX(4px) scale(1.03);
+    }
+
+    .menu .plus {
+      width: 1ch;
+      color: var(--accent);
+      font-family: var(--sans);
       font-weight: 500;
     }
 
-    nav a:hover, .links a:hover {
-      text-decoration: underline;
+    .menu .divider {
+      height: 1px;
+      background: var(--rule);
+      margin: 6px 8px;
     }
 
-    section {
-      margin-bottom: 2.5rem;
+    /* Without JavaScript the star can't open anything, so show the menu inline instead. */
+    html:not(.js) .menu-toggle {
+      display: none;
     }
 
-    h2 {
-      font-size: 1.1rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-      margin-bottom: 1rem;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.25rem;
+    html:not(.js) .menu {
+      position: static;
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      box-shadow: none;
+      border: 0;
+      padding: 0;
+      min-width: 0;
     }
 
-    p {
-      margin-bottom: 1rem;
-      font-size: 0.98rem;
-    }
-
-    .item {
-      margin-bottom: 1.25rem;
-    }
-
-    .item-header {
+    html:not(.js) .menu ul {
       display: flex;
-      justify-content: space-between;
-      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px;
     }
 
-    .item-title {
+    html:not(.js) .menu .divider {
+      display: none;
+    }
+
+    /* ---------- About (home) ---------- */
+    #about {
+      padding: 64px 0 72px;
+    }
+
+    .about-head h1 {
+      font-family: var(--serif);
       font-weight: 600;
+      font-size: 2.3rem;
+      line-height: 1.2;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .about-head .tagline {
+      color: var(--muted);
+      margin: 0 0 36px;
       font-size: 1rem;
     }
 
-    .item-meta {
+    .about {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .about-photo {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .about-photo img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+      background: var(--accent-soft);
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .contact-links a {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      text-decoration: none;
+      transition: transform .3s var(--ease), background-color .2s;
+    }
+
+    .contact-links a:hover {
+      transform: scale(1.18);
+      background: var(--accent-soft);
+    }
+
+    .bio p {
+      margin: 0 0 16px;
+    }
+
+    .bio strong {
+      font-weight: 600;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 11px 20px;
+      border-radius: 6px;
+      font-weight: 500;
+      font-size: 0.92rem;
+      transition: transform .3s var(--ease), background-color .2s, box-shadow .3s;
+    }
+
+    .btn:hover {
+      background: var(--accent-dark);
+      transform: scale(1.04);
+      box-shadow: 0 6px 18px rgba(46, 94, 78, 0.25);
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .about-photo .btn {
+      width: 100%;
+      margin-top: 14px;
+    }
+
+    .cv-meta {
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin: 8px 0 0;
+      text-align: center;
+    }
+
+    /* ---------- Collapsible sections ---------- */
+    .fold {
+      padding: 28px 0;
+    }
+
+    .fold+.fold {
+      margin-top: 8px;
+    }
+
+    .fold h2 {
+      margin: 0;
+      font-weight: inherit;
+      font-size: inherit;
+    }
+
+    .fold-toggle {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      width: 100%;
+      padding: 14px 0;
+      background: none;
+      border: 0;
+      cursor: pointer;
+      color: var(--ink);
+      font: inherit;
+      text-align: left;
+    }
+
+    .fold-toggle .rule {
+      height: 1px;
+      background: var(--rule);
+      transition: background-color .3s;
+    }
+
+    .fold-toggle .rule.short {
+      flex: 0 0 28px;
+    }
+
+    .fold-toggle .rule.long {
+      flex: 1 1 auto;
+    }
+
+    .fold-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: 1.7rem;
+      letter-spacing: -0.01em;
+      transition: transform .35s var(--ease), color .2s;
+    }
+
+    .chev {
+      width: 20px;
+      height: 20px;
+      color: var(--accent);
+      transition: transform .4s var(--ease);
+    }
+
+    .fold-toggle:hover .fold-label {
+      transform: scale(1.06);
+      color: var(--accent);
+    }
+
+    .fold-toggle:hover .rule {
+      background: var(--accent);
+    }
+
+    .fold.is-open .chev {
+      transform: rotate(180deg);
+    }
+
+    /* The sketch alternates: Research reads left, Writing reads right, and so on. */
+    .fold--right .fold-toggle {
+      flex-direction: row-reverse;
+      text-align: right;
+    }
+
+    .fold--right .fold-label {
+      transform-origin: right center;
+    }
+
+    .fold:not(.fold--right) .fold-label {
+      transform-origin: left center;
+    }
+
+    .fold-body {
+      display: grid;
+      grid-template-rows: 1fr;
+      transition: grid-template-rows .5s var(--ease);
+    }
+
+    .fold-inner {
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* Side padding leaves room for cards that grow on hover. */
+    .fold-content {
+      padding: 28px 12px 8px;
+      margin: 0 -12px;
+    }
+
+    .js .fold-body {
+      grid-template-rows: 0fr;
+    }
+
+    .js .fold.is-open .fold-body {
+      grid-template-rows: 1fr;
+    }
+
+    .js .fold-content {
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: opacity .3s ease, transform .4s var(--ease);
+    }
+
+    .js .fold.is-open .fold-content {
+      opacity: 1;
+      transform: none;
+      transition-delay: .08s;
+    }
+
+    .fold-close {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 28px auto 8px;
+      padding: 8px 16px;
+      background: none;
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      color: var(--muted);
+      font: 500 0.8rem var(--sans);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform .3s var(--ease), color .2s, border-color .2s, background-color .2s;
+    }
+
+    .fold-close svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .fold-close:hover {
+      transform: scale(1.07);
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    html:not(.js) .fold-close {
+      display: none;
+    }
+
+    html:not(.js) .chev {
+      display: none;
+    }
+
+    /* ---------- Entries (Research, Presentations) ---------- */
+    .entries {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .entry {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 40px;
+      align-items: start;
+      padding: 40px 0;
+      border-top: 1px dashed var(--rule);
+    }
+
+    .entry:first-child {
+      border-top: none;
+      padding-top: 8px;
+    }
+
+    .entry--text {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .entry--text .entry-text {
+      max-width: 640px;
+    }
+
+    .dates {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .entry h3 {
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: 1.2rem;
+      line-height: 1.3;
+      margin: 6px 0 6px;
+    }
+
+    .where {
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin: 0 0 12px;
+    }
+
+    .entry p {
+      margin: 0 0 10px;
+      font-size: 0.96rem;
+    }
+
+    .people {
+      color: var(--muted);
+      font-size: 0.88rem !important;
+    }
+
+    .placeholder-text {
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .tag {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .entry-links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 18px;
+    }
+
+    .entry-links a {
+      align-self: flex-start;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: transform .3s var(--ease);
+      transform-origin: left center;
+    }
+
+    .entry-links a:hover {
+      transform: scale(1.04);
+    }
+
+    .entry-side {
+      min-width: 0;
+    }
+
+    .entry-media {
+      display: block;
+      aspect-ratio: 4 / 3;
+      background: #f1efe9;
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: transform .4s var(--ease), box-shadow .4s var(--ease);
+    }
+
+    .entry-media img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    a.entry-media:hover {
+      transform: scale(1.04);
+      box-shadow: 0 14px 34px rgba(29, 35, 33, 0.14);
+    }
+
+    .media-placeholder {
+      display: grid;
+      place-items: center;
+      border-style: dashed;
+      color: var(--muted);
       font-size: 0.85rem;
+      font-style: italic;
+    }
+
+    /* ---------- Research: flip cards in a 3-up carousel ---------- */
+    .r-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 0 0 6px;
+    }
+
+    .r-tip {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .r-arrows {
+      display: flex;
+      gap: 10px;
+    }
+
+    .r-arrow {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      background: none;
+      border: 1px solid var(--rule);
+      border-radius: 50%;
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform .3s var(--ease), background-color .2s, border-color .2s, color .2s, opacity .2s;
+    }
+
+    .r-arrow svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .r-arrow:hover:not(:disabled) {
+      transform: scale(1.1);
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .r-arrow:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+
+    .r-track {
+      --per: 3;
+      --gap: 16px;
+      list-style: none;
+      display: flex;
+      gap: var(--gap);
+      margin: 0 -10px;
+      padding: 14px 10px 18px;
+      overflow: hidden;
+    }
+
+    .r-card {
+      flex: 0 0 calc((100% - (var(--per) - 1) * var(--gap)) / var(--per));
+      height: 516px;
+      perspective: 1400px;
+      transition: transform .35s var(--ease);
+    }
+
+    .r-card:hover {
+      transform: scale(1.03);
+    }
+
+    .r-inner {
+      position: relative;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform .7s var(--ease);
+    }
+
+    .r-card.is-flipped .r-inner {
+      transform: rotateY(180deg);
+    }
+
+    .r-face {
+      position: absolute;
+      inset: 0;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border: 1px solid var(--ink);
+      background: var(--paper);
+    }
+
+    .r-front {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      padding: 26px 26px 28px;
+      font: inherit;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .r-num {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 2.5rem;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: #bdb59c;
+    }
+
+    .r-icon,
+    .r-flipback svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .r-icon {
+      position: absolute;
+      top: 26px;
+      right: 24px;
+      color: var(--muted);
+      transition: transform .5s var(--ease), color .2s;
+    }
+
+    .r-front:hover .r-icon {
+      transform: rotate(180deg);
+      color: var(--accent);
+    }
+
+    .r-focus {
+      margin-top: auto;
+      text-align: right;
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: 1.4rem;
+      line-height: 1.22;
+      letter-spacing: -0.01em;
+    }
+
+    .r-org {
+      margin-top: 12px;
+      text-align: right;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .r-back {
+      transform: rotateY(180deg);
+      background: #fff;
+      border-color: var(--accent);
+      padding: 20px 20px 16px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    .r-back:focus {
+      outline: none;
+    }
+
+    .r-back h3 {
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: 0.95rem;
+      line-height: 1.32;
+      margin: 4px 0 4px;
+    }
+
+    .r-back .where {
+      font-size: 0.8rem;
+      line-height: 1.4;
+      margin: 0 0 8px;
+    }
+
+    .r-back p {
+      margin: 0 0 6px;
+      font-size: 0.83rem;
+      line-height: 1.5;
+    }
+
+    .r-back .people {
+      font-size: 0.82rem !important;
+    }
+
+    .r-back .tags {
+      margin-top: 8px;
+      gap: 6px;
+    }
+
+    .r-back .tag {
+      font-size: 0.72rem;
+      padding: 2px 9px;
+    }
+
+    .r-back .entry-links {
+      margin-top: 10px;
+      gap: 4px;
+    }
+
+    .r-back .entry-links a {
+      font-size: 0.8rem;
+    }
+
+    .r-back .dates {
+      font-size: 0.8rem;
+    }
+
+    .r-flipback {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding: 0;
+      background: none;
+      border: 0;
+      color: var(--muted);
+      cursor: pointer;
+      font: 500 0.76rem var(--sans);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .r-flipback:hover {
+      color: var(--accent);
+    }
+
+    .r-flipback svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* Without JavaScript: show every card's full description, side-scrolling. */
+    html:not(.js) .r-controls {
+      display: none;
+    }
+
+    html:not(.js) .r-track {
+      overflow-x: auto;
+    }
+
+    html:not(.js) .r-card {
+      height: auto;
+    }
+
+    html:not(.js) .r-front,
+    html:not(.js) .r-flipback {
+      display: none;
+    }
+
+    html:not(.js) .r-face {
+      position: static;
+      transform: none;
+    }
+
+    /* ---------- Writing (subsections of dated lists) ---------- */
+    .writing-group+.writing-group {
+      margin-top: 44px;
+    }
+
+    .group-title {
+      margin: 0 0 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--accent);
+    }
+
+    /* Spotlight: the first subsection (On Feminism & Sexuality) sits on a tinted panel. */
+    .writing-group--feminism {
+      background: var(--accent-soft);
+      border-radius: 12px;
+      padding: 28px 32px 4px;
+    }
+
+    .writing-group--feminism .group-title {
+      border-bottom-color: rgba(46, 94, 78, 0.18);
+    }
+
+    .papers {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      max-width: 720px;
+    }
+
+    .papers li {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      column-gap: 24px;
+      padding: 0 0 30px;
+    }
+
+    .papers .when {
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+      padding-top: 3px;
+    }
+
+    .papers .title {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 1.1rem;
+      line-height: 1.4;
+      margin: 0;
+      justify-self: start;
+    }
+
+    .papers .title a {
+      display: inline-block;
+      color: var(--ink);
+      text-decoration: none;
+      transform-origin: left center;
+      transition: transform .3s var(--ease), color .2s;
+    }
+
+    .papers .title a:hover {
+      transform: scale(1.04);
+      color: var(--accent);
+    }
+
+    .papers .desc {
+      grid-column: 2;
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .papers .soon {
       color: var(--muted);
     }
 
-    .item-desc {
-      font-size: 0.92rem;
-      color: var(--text);
-      margin-top: 0.25rem;
+
+    /* ---------- Movement ---------- */
+    .statement {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      overflow: hidden;
+      min-height: 280px;
+      margin-bottom: 36px;
     }
 
-    ul {
-      list-style-type: disc;
-      margin-left: 1.25rem;
-      font-size: 0.92rem;
+    /* Stand-in for a banner photo or collage: swap in <img class="statement-art" src="..." alt="">. */
+    .statement-art {
+      grid-area: 1 / 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background:
+        radial-gradient(circle at 18% 30%, rgba(214, 168, 120, .55) 0 18%, transparent 19%),
+        radial-gradient(circle at 78% 70%, rgba(46, 94, 78, .55) 0 22%, transparent 23%),
+        radial-gradient(circle at 60% 18%, rgba(160, 60, 60, .35) 0 12%, transparent 13%),
+        linear-gradient(120deg, #e8efe9, #f3e9dc 55%, #e3dfd6);
+    }
+
+    .statement-card {
+      grid-area: 1 / 1;
+      align-self: center;
+      justify-self: end;
+      width: min(360px, calc(100% - 48px));
+      margin: 32px;
+      padding: 22px 24px;
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(29, 35, 33, 0.1);
+    }
+
+    .statement-card .kicker {
+      font-family: var(--serif);
+      font-weight: 600;
+      color: var(--accent);
+      font-size: 1rem;
+      margin: 0 0 8px;
+    }
+
+    .statement-card p {
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+
+    .gallery {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .gallery li[hidden] {
+      display: none;
+    }
+
+    .g-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      background: #fff;
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+    }
+
+    .g-card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 14px 34px rgba(29, 35, 33, 0.12);
+    }
+
+    .g-media {
+      position: relative;
+      display: grid;
+      place-items: center;
+      aspect-ratio: 4 / 3;
+      color: rgba(255, 255, 255, 0.95);
+    }
+
+    .g-media img,
+    .g-media iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: 0;
+    }
+
+    .g-media--dance {
+      background: linear-gradient(135deg, #2e5e4e, #6f9a86);
+    }
+
+    .g-media--theater {
+      background: linear-gradient(135deg, #7a3b3b, #c98b6b);
+    }
+
+    .g-media--justice {
+      background: linear-gradient(135deg, #3d4f7a, #8aa0c8);
+    }
+
+    .g-media .play {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(2px);
+      transition: transform .35s var(--ease);
+    }
+
+    .g-card:hover .play {
+      transform: scale(1.12);
+    }
+
+    .g-media .play svg {
+      width: 22px;
+      height: 22px;
+      margin-left: 3px;
+    }
+
+    .g-media .soon {
+      font-size: 0.82rem;
+      font-style: italic;
+    }
+
+    .g-body {
+      padding: 16px 18px 18px;
+    }
+
+    .g-body h3 {
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1.3;
+      margin: 0 0 2px;
+    }
+
+    .g-body p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.55;
     }
 
     footer {
-      border-top: 1px solid var(--border);
-      padding-top: 1.5rem;
       color: var(--muted);
       font-size: 0.85rem;
-      text-align: center;
+      padding: 32px 0 48px;
+      border-top: 1px solid var(--rule);
+      margin-top: 48px;
+    }
+
+    /* ---------- Smaller screens ---------- */
+    @media (max-width: 860px) {
+      .r-track {
+        --per: 2;
+      }
+
+      .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      #about {
+        padding: 44px 0 52px;
+      }
+
+      .about-head {
+        text-align: center;
+      }
+
+      .about-head h1 {
+        font-size: 1.9rem;
+      }
+
+      .about {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .about-photo {
+        max-width: 260px;
+        margin: 0 auto;
+        width: 100%;
+      }
+
+      .fold-label {
+        font-size: 1.45rem;
+      }
+
+      .entry {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 32px 0;
+      }
+
+      .r-track {
+        --per: 1;
+      }
+
+      .r-tip {
+        font-size: 0.8rem;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .papers li {
+        grid-template-columns: 1fr;
+      }
+
+      .writing-group--feminism {
+        padding: 22px 20px 2px;
+      }
+
+      .papers .desc {
+        grid-column: 1;
+      }
+
+      .statement-card {
+        justify-self: center;
+        margin: 24px;
+      }
+
+      .menu {
+        right: 16px;
+        left: 16px;
+      }
+    }
+
+    /* ---------- Respect reduced-motion settings ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0s !important;
+        transition-delay: 0s !important;
+        animation: none !important;
+      }
+
+      .menu-toggle:hover,
+      .menu a:hover,
+      .contact-links a:hover,
+      .btn:hover,
+      .fold-toggle:hover .fold-label,
+      .fold-close:hover,
+      .entry-links a:hover,
+      a.entry-media:hover,
+      .papers .title a:hover,
+      .r-card:hover,
+      .r-arrow:hover:not(:disabled),
+      .r-front:hover .r-icon,
+      .g-card:hover,
+      .g-card:hover .play,
+      .menu-toggle svg,
+      .menu-toggle:hover svg {
+        transform: none !important;
+      }
     }
   </style>
 </head>
+
 <body>
 
-  <div class="container">
-    
-    <!-- HEADER -->
-    <header>
-      <h1>Zijing (Crystal) Zhao</h1>
-      <p class="subtitle">Information Architect & Sociotechnical Researcher</p>
-      <p class="subtitle">B.A. Candidate in Data Science & Peace and Justice | Wellesley College</p>
-      <nav>
-        <a href="#about">About</a>
-        <a href="#research">Research</a>
-        <a href="#praxis">Praxis & Policy</a>
-        <a href="mailto:your.email@wellesley.edu">Email</a>
-        <a href="https://github.com/yourusername" target="_blank">GitHub</a>
-        <a href="https://linkedin.com/in/yourusername" target="_blank">LinkedIn</a>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="#about">Crystal Zhao 紫荊</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path
+            d="M12 1.5c.5 4.9 1.6 7.6 3.3 9.2 1.7 1.7 4.3 2.8 7.2 3.3-2.9.5-5.5 1.6-7.2 3.3-1.7 1.6-2.8 4.3-3.3 9.2-.5-4.9-1.6-7.6-3.3-9.2C7 15.6 4.4 14.5 1.5 14c2.9-.5 5.5-1.6 7.2-3.3C10.4 9.1 11.5 6.4 12 1.5Z"
+            transform="translate(0 -2)" />
+        </svg>
+      </button>
+      <nav id="site-menu" class="menu" aria-label="Main">
+        <ul>
+          <li><a href="#about"><span class="plus" aria-hidden="true"></span>About</a></li>
+          <li><a href="#research"><span class="plus" aria-hidden="true">+</span>Research</a></li>
+          <li><a href="#writing"><span class="plus" aria-hidden="true">+</span>Writing</a></li>
+          <li><a href="#presentations"><span class="plus" aria-hidden="true">+</span>Presentations</a></li>
+          <li><a href="#movement"><span class="plus" aria-hidden="true">+</span>Movement</a></li>
+          <li class="divider" role="presentation"></li>
+          <li><a href="cv.pdf" download="Zhao_Crystal_CV.pdf"><span class="plus" aria-hidden="true"></span>CV (PDF)</a>
+          </li>
+        </ul>
       </nav>
-    </header>
+    </div>
+  </header>
 
-    <!-- ABOUT -->
+  <main class="wrap">
+
+    <!-- ===================== HOME / ABOUT ===================== -->
     <section id="about">
-      <h2>About</h2>
-      <p>
-        I specialize in <strong>Information Architecture</strong> to support access and governance across public-facing educational and civic technologies. Bringing an interdisciplinary Data Science background, my goal is to co-develop data governance strategies alongside affected communities and implement them on open-source platforms.
-      </p>
-      <p>
-        My work bridges computational trace data analysis, critical interaction design, and participatory auditing—investigating how we can preserve "productive friction" within automated systems to foster metacognition, agency, and digital equity.
-      </p>
+      <div class="about-head">
+        <h1>Zijing (Crystal) Zhao</h1>
+        <p class="tagline">sociotechnical researcher, community organizer</p>
+      </div>
+      <div class="about">
+        <div class="about-photo">
+          <img src="headshot.jpg" alt="Portrait of Zijing (Crystal) Zhao" width="640" height="800">
+          <div class="contact-links" aria-label="Contact and social profiles">
+            <a href="mailto:zz102@wellesley.edu" aria-label="Email Zijing Zhao" title="Email">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="m3 7 9 6 9-6" />
+              </svg>
+            </a>
+            <a href="https://github.com/crystalzhaozj" aria-label="GitHub profile" title="GitHub" target="_blank"
+              rel="noopener">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.62 5.23-5.11 5.51.4.35.75 1.03.75 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z" />
+              </svg>
+            </a>
+            <a href="https://linkedin.com/in/zijing-crystal-zhao" aria-label="LinkedIn profile" title="LinkedIn"
+              target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.9H4.96V9.34h2.97v9.56ZM6.45 8.03a1.72 1.72 0 1 1 0-3.44 1.72 1.72 0 0 1 0 3.44Zm12.49 10.87h-2.96v-4.65c0-1.11-.02-2.53-1.54-2.53-1.54 0-1.78 1.2-1.78 2.45v4.73H9.7V9.34h2.84v1.31h.04c.4-.75 1.36-1.54 2.8-1.54 2.99 0 3.55 1.97 3.55 4.53v5.26Z" />
+              </svg>
+            </a>
+          </div>
+          <a class="btn" id="cv" href="cv.pdf" download="Zhao_Crystal_CV.pdf">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12" />
+              <path d="m7 10 5 5 5-5" />
+              <path d="M5 21h14" />
+            </svg>
+            Download CV (PDF)
+          </a>
+          <p class="cv-meta">Last updated November 2026</p>
+        </div>
+        <div class="bio">
+          <p>
+            Hi there! I'm Zǐjīng Zhào 趙紫荊 from Shanghai & Hong Kong - you can just call me Crystal. I am currently a
+            senior at Wellesley College
+            studying Data Science and Peace &amp; Justice Studies with a concentration in Political Theory.
+          </p>
+          <p>
+            My research interests include <strong>responsible computing</strong>,
+            <strong>moral values on AI</strong>, and <strong>critical AI literacy</strong>. I currently work in the
+            <a href="https://www.media.mit.edu/groups/personal-robots/overview/">Personal Robots Group</a> at
+            MIT Media Lab with <a href="https://danielladipaola.com/">Dr. Daniella DiPaola</a>.
+            At Wellesley, I work with Dr. Eni Mustafaraj in CRED Lab and LEED Lab, where I helped prototype and evaluate
+            <a href="https://www.ethicsbot.org/">EthicsBot</a>, an LLM-powered tool for research ethics.
+            I am also a <a href="https://www.wellesley.edu/academics/centers/albright/fellowship">Madeleine Korbel
+              Albright Institute Fellow</a>.
+          </p>
+          <p>
+            I am applying to graduate programs beginning in Fall 2027. I invite you to explore my work below, and please
+            feel welcome to <a href="mailto:zz102@wellesley.edu">contact me</a>
+            with any questions or inquiries!
+          </p>
+        </div>
+      </div>
     </section>
 
-    <!-- RESEARCH & PUBLICATIONS -->
+    <!-- ===================== RESEARCH ===================== -->
+    <section id="research" class="fold">
+      <h2>
+        <button class="fold-toggle" type="button" aria-expanded="true" aria-controls="research-body">
+          <span class="rule short" aria-hidden="true"></span>
+          <span class="fold-label">Research <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg></span>
+          <span class="rule long" aria-hidden="true"></span>
+        </button>
+      </h2>
+      <div class="fold-body" id="research-body">
+        <div class="fold-inner">
+          <div class="fold-content">
+            <!-- Research cards. Four cards, three shown at a time: the Albright card sits off to the left
+                 until the left arrow is clicked. Clicking a card flips it to show the full description. -->
+            <div class="r-carousel">
+              <div class="r-controls">
+                <p class="r-tip">Click a card to flip it.</p>
+                <div class="r-arrows">
+                  <button class="r-arrow r-prev" type="button" aria-label="Show earlier research">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round" aria-hidden="true">
+                      <path d="M19 12H5" />
+                      <path d="m12 19-7-7 7-7" />
+                    </svg>
+                  </button>
+                  <button class="r-arrow r-next" type="button" aria-label="Show current research">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 12h14" />
+                      <path d="m12 5 7 7-7 7" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <ul class="r-track" aria-label="Research projects">
+                <li class="r-card">
+                  <div class="r-inner">
+                    <button class="r-face r-front" type="button" aria-expanded="false" aria-controls="r-back-albright">
+                      <span class="r-num">2025-</span>
+                      <span class="r-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M20 11a8 8 0 0 0-14.9-4" />
+                          <path d="M4 4v4h4" />
+                          <path d="M4 13a8 8 0 0 0 14.9 4" />
+                          <path d="M20 20v-4h-4" />
+                        </svg></span>
+                      <span class="r-focus">Systematic Representation Gaps in Political Elites</span>
+                      <span class="r-org">Albright Institute</span>
+                    </button>
+                    <div class="r-face r-back" id="r-back-albright" tabindex="-1">
+                      <span class="dates">May 2025</span>
+                      <h3>Representation Gaps among Turkish Political Elites</h3>
+                      <div class="where">Albright Institute Political Science Research Fellow, Wellesley College</div>
+                      <p>
+                        I examined systematic gaps in who is represented among Turkey's political elite, using
+                        multivariate
+                        regression to study how group attributes interact with electoral rules. I built a data
+                        enrichment
+                        pipeline to classify the ethnicity of about 9,000 politicians and validated it against a
+                        hand-coded
+                        sample, reaching 87% accuracy.
+                      </p>
+                      <p class="people">Advisor: Dr. Erzen Oncel</p>
+                      <div class="tags">
+                        <span class="tag">Regression analysis</span>
+                        <span class="tag">Data pipelines</span>
+                        <span class="tag">Comparative politics</span>
+                      </div>
+                      <div class="entry-links">
+                        <a href="albright.png" target="_blank" rel="noopener">View the research poster →</a>
+                      </div>
+                      <button class="r-flipback" type="button"><svg viewBox="0 0 24 24" fill="none"
+                          stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                          aria-hidden="true">
+                          <path d="M20 11a8 8 0 0 0-14.9-4" />
+                          <path d="M4 4v4h4" />
+                          <path d="M4 13a8 8 0 0 0 14.9 4" />
+                          <path d="M20 20v-4h-4" />
+                        </svg> Flip back</button>
+                    </div>
+                  </div>
+                </li>
+
+                <li class="r-card">
+                  <div class="r-inner">
+                    <button class="r-face r-front" type="button" aria-expanded="false" aria-controls="r-back-mit">
+                      <span class="r-num">2026–</span>
+                      <span class="r-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M20 11a8 8 0 0 0-14.9-4" />
+                          <path d="M4 4v4h4" />
+                          <path d="M4 13a8 8 0 0 0 14.9 4" />
+                          <path d="M20 20v-4h-4" />
+                        </svg></span>
+                      <span class="r-focus">Participatory AI Governance</span>
+                      <span class="r-org">MIT Media Lab</span>
+                    </button>
+                    <div class="r-face r-back" id="r-back-mit" tabindex="-1">
+                      <!-- TODO: placeholder. Add a description and links. -->
+                      <span class="dates">2026 – present</span>
+                      <h3>Participatory Action Research for AI Policy in Schools</h3>
+                      <div class="where">MIT Media Lab, Personal Robots Group</div>
+                      <p class="placeholder-text">Project description coming soon.</p>
+                      <p class="people">Supervisor: Dr. Daniella DiPaola</p>
+                      <div class="tags">
+                        <span class="tag">Participatory Action Research</span>
+                        <span class="tag">AI literacy</span>
+                      </div>
+                      <button class="r-flipback" type="button"><svg viewBox="0 0 24 24" fill="none"
+                          stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                          aria-hidden="true">
+                          <path d="M20 11a8 8 0 0 0-14.9-4" />
+                          <path d="M4 4v4h4" />
+                          <path d="M4 13a8 8 0 0 0 14.9 4" />
+                          <path d="M20 20v-4h-4" />
+                        </svg> Flip back</button>
+                    </div>
+                  </div>
+                </li>
+
+                <li class="r-card">
+                  <div class="r-inner">
+                    <button class="r-face r-front" type="button" aria-expanded="false" aria-controls="r-back-ethicsbot">
+                      <span class="r-num">2025-</span>
+                      <span class="r-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M20 11a8 8 0 0 0-14.9-4" />
+                          <path d="M4 4v4h4" />
+                          <path d="M4 13a8 8 0 0 0 14.9 4" />
+                          <path d="M20 20v-4h-4" />
+                        </svg></span>
+                      <span class="r-focus">Research Ethics in CS</span>
+                      <span class="r-org">LEED Lab · CSCW</span>
+                    </button>
+                    <div class="r-face r-back" id="r-back-ethicsbot" tabindex="-1">
+                      <span class="dates">October 2026</span>
+                      <h3>Is AI the Answer? Envisioning LLM Support for Responsible Computer Science Research</h3>
+                      <div class="where">CSCW 2026 Workshop · Salt Lake City</div>
+                      <p>
+                        With LEED Lab, I prototyped and evaluated EthicsBot, an LLM-powered tool that helps computer
+                        science
+                        researchers reason through the ethics of their work. I led 16 think-aloud interviews with CS
+                        researchers
+                        to find gaps in responsible research practice and analyzed them through qualitative coding and
+                        reflexive
+                        thematic analysis.
+                      </p>
+                      <p class="people"><strong>Zijing Zhao</strong>, Jessica Chen, Eni Mustafaraj, Julie Walsh</p>
+                      <div class="tags">
+                        <span class="tag">Research Ethics</span>
+                        <span class="tag">HAI</span>
+                      </div>
+                      <div class="entry-links">
+                        <a href="https://dl.acm.org/doi/10.1145/3785651.3818814" target="_blank" rel="noopener">Read the
+                          workshop paper →</a>
+                        <a href="https://www.canva.com/design/DAHXon0zy3Q/FlbnIyEAdxOa5PMqd7KUCw/view" target="_blank"
+                          rel="noopener">View our workshop presentation →</a>
+                      </div>
+                      <button class="r-flipback" type="button"><svg viewBox="0 0 24 24" fill="none"
+                          stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                          aria-hidden="true">
+                          <path d="M20 11a8 8 0 0 0-14.9-4" />
+                          <path d="M4 4v4h4" />
+                          <path d="M4 13a8 8 0 0 0 14.9 4" />
+                          <path d="M20 20v-4h-4" />
+                        </svg> Flip back</button>
+                    </div>
+                  </div>
+                </li>
+
+                <li class="r-card">
+                  <div class="r-inner">
+                    <button class="r-face r-front" type="button" aria-expanded="false" aria-controls="r-back-reddit">
+                      <span class="r-num">2026-</span>
+                      <span class="r-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M20 11a8 8 0 0 0-14.9-4" />
+                          <path d="M4 4v4h4" />
+                          <path d="M4 13a8 8 0 0 0 14.9 4" />
+                          <path d="M20 20v-4h-4" />
+                        </svg></span>
+                      <span class="r-focus">Normalization of AI Discourse</span>
+                      <span class="r-org">CRED Lab · Independent Study</span>
+                    </button>
+                    <div class="r-face r-back" id="r-back-reddit" tabindex="-1">
+                      <span class="dates">2024 – present</span>
+                      <h3>AI Skepticism and the Normalization of AI on Reddit</h3>
+                      <div class="where">Senior Independent Study</div>
+                      <p>
+                        For my senior independent study, I am analyzing Reddit discussions about AI skepticism from 2018
+                        to
+                        2026 to trace how public attitudes toward AI have shifted. Earlier in the lab, I conducted
+                        systematic
+                        literature reviews on alt-right feminist and "mom-hood" movements on algorithmic platforms and
+                        supported thesis students with research design, debugging, and data collection and cleaning.
+                      </p>
+                      <p class="people">Advisor: Dr. Eni Mustafaraj</p>
+                      <div class="tags">
+                        <span class="tag">Computational text analysis</span>
+                        <span class="tag">Online discourse</span>
+                      </div>
+                      <button class="r-flipback" type="button"><svg viewBox="0 0 24 24" fill="none"
+                          stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                          aria-hidden="true">
+                          <path d="M20 11a8 8 0 0 0-14.9-4" />
+                          <path d="M4 4v4h4" />
+                          <path d="M4 13a8 8 0 0 0 14.9 4" />
+                          <path d="M20 20v-4h-4" />
+                        </svg> Flip back</button>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <button class="fold-close" type="button" aria-controls="research-body">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="m18 15-6-6-6 6" />
+              </svg>
+              Close Research
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== WRITING ===================== -->
+    <!-- Each title links to the paper's own page in writing/. -->
+    <section id="writing" class="fold fold--right">
+      <h2>
+        <button class="fold-toggle" type="button" aria-expanded="true" aria-controls="writing-body">
+          <span class="rule short" aria-hidden="true"></span>
+          <span class="fold-label">Writing <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg></span>
+          <span class="rule long" aria-hidden="true"></span>
+        </button>
+      </h2>
+
+      <div class="fold-body" id="writing-body">
+        <div class="fold-inner">
+          <div class="fold-content">
+            <p>Writing on theory is essential for me to convey who I am, how I think, and what I believe in. I primarily
+              write about feminism &amp; sexuality, poststructural thought, and literature.</p>
+            <!-- Newest first within each subsection. Dates are MM.YY. -->
+            <div class="writing-group writing-group--feminism">
+              <h3 class="group-title">On Feminism &amp; Sexuality</h3>
+              <ul class="papers">
+                <li>
+                  <span class="when">12.25</span>
+                  <h4 class="title"><a href="writing/audre-lorde-erotic.html">“When we begin to live from within
+                      outward”</a></h4>
+                  <p class="desc">Audre Lorde’s erotic as individual and coalitional power.</p>
+                </li>
+                <li>
+                  <span class="when">11.25</span>
+                  <h4 class="title"><a href="writing/deviant-bodies.html">Marking “Deviant” Bodies</a></h4>
+                  <p class="desc">Seminar remarks and questions on cisness, transness, and controlling images.</p>
+                </li>
+                <li>
+                  <span class="when">04.25</span>
+                  <h4 class="title"><a href="writing/persephone-press.html">Principles or Pragmatics</a></h4>
+                  <p class="desc">An archival history of Persephone Press and its white lesbian feminism.</p>
+                </li>
+              </ul>
+            </div>
+            <div class="writing-group writing-group--poststructural">
+              <h3 class="group-title">On Poststructural Thought</h3>
+              <ul class="papers">
+                <li>
+                  <span class="when">05.26</span>
+                  <h4 class="title"><a href="writing/human-rights-digital-age.html">Connectivity as a Universal
+                      Aspiration</a></h4>
+                  <p class="desc">How the digital age is reshaping what human rights mean.</p>
+                </li>
+                <li>
+                  <span class="when">03.26</span>
+                  <h4 class="title"><a href="writing/guenther-posthumanism.html">Guenther &amp; the Questionable
+                      Necessity of Posthumanist Discourse</a></h4>
+                  <p class="desc">Naming carceral violence needs both dehumanization and deanimalization.</p>
+                </li>
+                <li>
+                  <span class="when">12.25</span>
+                  <h4 class="title"><a href="writing/city-of-sadness.html">Remembrance, Recreation, and
+                      Representation</a></h4>
+                  <p class="desc">Postcolonial identity in Taiwan through <em>A City of Sadness</em>.</p>
+                </li>
+              </ul>
+            </div>
+            <div class="writing-group writing-group--literature">
+              <h3 class="group-title">On Literature</h3>
+              <ul class="papers">
+                <li>
+                  <span class="when">12.24</span>
+                  <h4 class="title"><a href="writing/authorial-intention.html">Authorial Intention and Literary
+                      Meaning</a></h4>
+                  <p class="desc">When should an author’s intention shape what a work means?</p>
+                </li>
+                <!-- TODO: add the podcast's name, date and a link once it's ready. -->
+                <li>
+                  <span class="when soon">Soon</span>
+                  <h4 class="title soon">A Podcast on Literature</h4>
+                  <p class="desc">Conversations on books and the philosophy of literature.</p>
+                </li>
+              </ul>
+            </div>
+            <button class="fold-close" type="button" aria-controls="writing-body">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="m18 15-6-6-6 6" />
+              </svg>
+              Close Writing
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PRESENTATIONS ===================== -->
+    <section id="presentations" class="fold">
+      <h2>
+        <button class="fold-toggle" type="button" aria-expanded="true" aria-controls="presentations-body">
+          <span class="rule short" aria-hidden="true"></span>
+          <span class="fold-label">Presentations <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg></span>
+          <span class="rule long" aria-hidden="true"></span>
+        </button>
+      </h2>
+      <div class="fold-body" id="presentations-body">
+        <div class="fold-inner">
+          <div class="fold-content">
+            <ul class="entries">
+
+              <li class="entry entry--text">
+                <div class="entry-text">
+                  <span class="dates">2026</span>
+                  <h3>Policy &amp; Advocacy Around the World</h3>
+                  <div class="where">Tanner Conference, Wellesley College</div>
+                </div>
+              </li>
+
+              <li class="entry">
+                <div class="entry-text">
+                  <span class="dates">2025</span>
+                  <h3>EthicsBot: Ethics at the Heart and at the Start</h3>
+                  <div class="where">PRIM&amp;R Symposium</div>
+                  <p class="people">With Eni Mustafaraj and Julie Walsh, Wellesley College</p>
+                  <div class="entry-links">
+                    <a href="1218%20PRIM%26R%20EthicsBot%20Presentation.pdf" target="_blank" rel="noopener">View the
+                      slides (PDF) →</a>
+                  </div>
+                </div>
+                <div class="entry-side">
+                  <a class="entry-media" href="1218%20PRIM%26R%20EthicsBot%20Presentation.pdf" target="_blank"
+                    rel="noopener" aria-label="Open the PRIM&amp;R slides (PDF)">
+                    <img src="primr.png" alt="" loading="lazy">
+                  </a>
+                  <div class="tags">
+                    <span class="tag">Research Ethics</span>
+                    <span class="tag">HAI</span>
+                  </div>
+                </div>
+              </li>
+
+              <li class="entry">
+                <div class="entry-text">
+                  <span class="dates">2025</span>
+                  <h3>EthicsBot: Scaling Ethical Support for Computer Science Research</h3>
+                  <div class="where">Consortium for Computing Sciences in Colleges, Northeast Region (CCSCNE) · Amherst,
+                    MA</div>
+                </div>
+                <div class="entry-side">
+                  <a class="entry-media" href="ccscne.png" target="_blank" rel="noopener"
+                    aria-label="Open the CCSCNE poster full size">
+                    <img src="ccscne.png" alt="" loading="lazy">
+                  </a>
+                  <div class="tags">
+                    <span class="tag">Research Ethics</span>
+                    <span class="tag">Poster</span>
+                  </div>
+                </div>
+              </li>
+
+              <li class="entry entry--text">
+                <div class="entry-text">
+                  <span class="dates">2025</span>
+                  <h3>Problem Solving in Computing Ethics</h3>
+                  <div class="where">Tanner Conference, Wellesley College</div>
+                </div>
+              </li>
+
+            </ul>
+            <button class="fold-close" type="button" aria-controls="presentations-body">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="m18 15-6-6-6 6" />
+              </svg>
+              Close Presentations
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+          <!-- ===================== MOVEMENT ===================== -->
+    <!-- Gallery cards (three per row on wide screens).
+              To show a video, put <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="..." allowfullscreen></iframe>
+              inside .g-media (it fills the box). For a photo, use <img src="..." alt="...">. -->
+<!-- 
+    <section id="movement" class="fold fold--right">
+      <h2>
+        <button class="fold-toggle" type="button" aria-expanded="true" aria-controls="movement-body">
+          <span class="rule short" aria-hidden="true"></span>
+          <span class="fold-label">Movement <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg></span>
+          <span class="rule long" aria-hidden="true"></span>
+        </button>
+      </h2>
+      <div class="fold-body" id="movement-body">
+        <div class="fold-inner">
+          <div class="fold-content">
+
+            <div class="statement">
+              <div class="statement-art" aria-hidden="true"></div>
+              <div class="statement-card">
+                <p class="kicker">movement</p>
+
+                <p class="placeholder-text">A short statement goes here: what dance, theater, and organizing mean to
+                  you, and how moving through space shapes how you think.</p>
+              </div>
+            </div>
+
+
+            <ul class="gallery">
+              <li>
+                <article class="g-card">
+                  <div class="g-media g-media--dance">
+                    <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M7 4.5v15l13-7.5z" />
+                      </svg></span>
+                  </div>
+                  <div class="g-body">
+                    <span class="dates">2024 –</span>
+                    <h3>Wellesley Freestyle Dance Team</h3>
+                    <p class="placeholder-text">Performance video coming soon.</p>
+                  </div>
+                </article>
+              </li>
+              <li>
+                <article class="g-card">
+                  <div class="g-media g-media--dance">
+                    <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M7 4.5v15l13-7.5z" />
+                      </svg></span>
+                  </div>
+                  <div class="g-body">
+                    <span class="dates">Year</span>
+                    <h3>Dance video title</h3>
+                    <p class="placeholder-text">One or two lines about the piece.</p>
+                  </div>
+                </article>
+              </li>
+              <li>
+                <article class="g-card">
+                  <div class="g-media g-media--theater">
+                    <span class="soon">Photo coming soon</span>
+                  </div>
+                  <div class="g-body">
+                    <span class="dates">Year</span>
+                    <h3>Production title</h3>
+                    <p class="placeholder-text">Your role, the company, and a line about the show.</p>
+                  </div>
+                </article>
+              </li>
+              <li>
+                <article class="g-card">
+                  <div class="g-media g-media--theater">
+                    <span class="soon">Photo coming soon</span>
+                  </div>
+                  <div class="g-body">
+                    <span class="dates">Year</span>
+                    <h3>Production title</h3>
+                    <p class="placeholder-text">Your role, the company, and a line about the show.</p>
+                  </div>
+                </article>
+              </li>
+              <li>
+                <article class="g-card">
+                  <div class="g-media g-media--justice">
+                    <span class="soon">Photo coming soon</span>
+                  </div>
+                  <div class="g-body">
+                    <span class="dates">2024 –</span>
+                    <h3>Wellesley Asian Alliance</h3>
+                    <p>Co-Coordinator (President) of the executive board.</p>
+                  </div>
+                </article>
+              </li>
+              <li>
+                <article class="g-card">
+                  <div class="g-media g-media--justice">
+                    <span class="soon">Photo coming soon</span>
+                  </div>
+                  <div class="g-body">
+                    <span class="dates">2024 –</span>
+                    <h3>Community Inclusion Facilitator</h3>
+                    <p>Office of Intercultural Education, Wellesley College.</p>
+                  </div>
+                </article>
+              </li>
+            </ul>
+            <button class="fold-close" type="button" aria-controls="movement-body">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="m18 15-6-6-6 6" />
+              </svg>
+              Close Movement
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+-->
+    <!-- ===================== RESEARCH ===================== -->
+
+    <!--
     <section id="research">
-      <h2>Research & Publications</h2>
-      
-      <div class="item">
-        <div class="item-header">
-          <span class="item-title">EthicsBot: Open-Source LLMs for Research Ethics</span>
-          <span class="item-meta">CSCW 2026 Workshop</span>
-        </div>
-        <p class="item-desc">
-          First-authored study benchmarking open-source LLMs to provide real-time, context-aware ethical guidance for CS researchers. Evaluated tool adoption across 16 interdisciplinary expert interviews to map variations in user learning needs.
-        </p>
-      </div>
+      <h2>Research</h2>
 
-      <div class="item">
-        <div class="item-header">
-          <span class="item-title">Participatory Action Research in AI Literacy</span>
-          <span class="item-meta">MIT Media Lab (Personal Robots Group)</span>
+      <article class="project">
+        <div class="project-head">
+          <h3>Participatory Action Research for AI Policy in Schools</h3>
+          <span class="dates">2026 – present</span>
         </div>
-        <p class="item-desc">
-          Facilitated participatory action research (PAR) seminars for K-12 educators across 11 countries, using empathy mapping, card sorting, and peer algorithmic auditing to surface localized community concerns on classroom AI.
+        <div class="where">MIT Media Lab, Personal Robots Group</div>
+        <p>
+          I design and facilitate monthly Participatory Action Research sessions with K-12 educators across
+          10 countries, using UX methods to bring out community concerns about AI governance. I am developing
+          three Youth PAR lessons for the <em>Student Voices in AI</em> curriculum to help students take part in
+          AI policy, and assembling validated pre- and post-study surveys to measure shifts in participants'
+          mental models of AI.
         </p>
-      </div>
+        <p class="people">Supervisor: Dr. Daniella DiPaola</p>
+        <div class="tags">
+          <span class="tag">Participatory Action Research</span>
+          <span class="tag">AI literacy</span>
+          <span class="tag">Survey design</span>
+        </div>
+      </article>
 
-      <div class="item">
-        <div class="item-header">
-          <span class="item-title">Taxonomies of AI Fear & Pedagogical Interventions</span>
-          <span class="item-meta">Independent Research Study</span>
+      <article class="project">
+        <div class="project-head">
+          <h3>EthicsBot: LLM Support for Responsible Computer Science Research</h3>
+          <span class="dates">2024 – present</span>
         </div>
-        <p class="item-desc">
-          Mining online student discourse via web scraping and thematic coding to categorize public mental models of AI anxiety, designing educational interventions that empower learners to build critical literacy.
+        <div class="where">LEED Lab (Laboratory for Equitable and Ethical Digital Technologies), Wellesley College</div>
+        <p>
+          I prototyped and evaluated EthicsBot, an LLM-powered tool that helps computer science researchers
+          reason through the ethics of their work. I led 16 think-aloud interviews with CS researchers to find
+          gaps in responsible research practice and analyzed them through qualitative coding and reflexive
+          thematic analysis. This work appeared at the CSCW 2026 workshop on ethics governance for AI.
         </p>
-      </div>
+        <p class="people">Advisors: Dr. Eni Mustafaraj (Computer Science); Dr. Julie Walsh and Dr. Spencer Hey (Philosophy)</p>
+        <div class="tags">
+          <span class="tag">Think-aloud interviews</span>
+          <span class="tag">Thematic analysis</span>
+          <span class="tag">LLM prototyping</span>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-head">
+          <h3>AI Skepticism and the Normalization of AI on Reddit</h3>
+          <span class="dates">2024 – present</span>
+        </div>
+        <div class="where">CRED Lab, Wellesley College · Senior Independent Study</div>
+        <p>
+          For my senior independent study, I am analyzing Reddit discussions about AI skepticism from 2018 to
+          2026 to trace how public attitudes toward AI have shifted. Earlier in the lab, I conducted systematic
+          literature reviews on alt-right feminist and "mom-hood" movements on algorithmic platforms and
+          supported thesis students with research design, debugging, and data collection and cleaning.
+        </p>
+        <p class="people">Advisor: Dr. Eni Mustafaraj</p>
+        <div class="tags">
+          <span class="tag">Computational text analysis</span>
+          <span class="tag">Online discourse</span>
+          <span class="tag">Literature review</span>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-head">
+          <h3>Representation Gaps among Turkish Political Elites</h3>
+          <span class="dates">2025 – 2026</span>
+        </div>
+        <div class="where">Albright Institute Political Science Research Fellow, Wellesley College</div>
+        <p>
+          I examined systematic gaps in who is represented among Turkey's political elite, using multivariate
+          regression to study how group attributes interact with electoral rules. I built a data enrichment
+          pipeline to classify the ethnicity of about 9,000 politicians and validated it against a hand-coded
+          sample, reaching 87% accuracy.
+        </p>
+        <p class="people">Advisor: Dr. Erzen Oncel</p>
+        <div class="tags">
+          <span class="tag">Regression analysis</span>
+          <span class="tag">Data pipelines</span>
+          <span class="tag">Comparative politics</span>
+        </div>
+      </article>
+
+      <h4>Publications</h4>
+      <ul class="pubs">
+        <li>
+          <span class="yr">2026</span>
+          <div>
+            <div class="title">Is AI the Answer? Envisioning LLM Support for Responsible Computer Science Research</div>
+            <div><strong>Zijing Zhao</strong>, Jessica Chen, Eni Mustafaraj, Julie Walsh</div>
+            <div class="venue">CSCW 2026 Workshop: Exploring Ethics Governance for AI as Research Object and Research Tool</div>
+          </div>
+        </li>
+      </ul>
+
+      <h4>In Preparation</h4>
+      <ul class="pubs">
+        <li>
+          <span class="yr">2027</span>
+          <div>
+            <div class="title">Community of Practice for AI School Policy <span class="venue">(working title)</span></div>
+            <div><strong>Zijing Zhao</strong>, Daniella DiPaola</div>
+            <div class="venue">Target: International Journal of Artificial Intelligence in Education</div>
+          </div>
+        </li>
+        <li>
+          <span class="yr">2027</span>
+          <div>
+            <div class="title">Normalization of AI Discourse on Reddit <span class="venue">(working title)</span></div>
+            <div><strong>Zijing Zhao</strong>, Eni Mustafaraj</div>
+            <div class="venue">Target: International Communication Association Conference</div>
+          </div>
+        </li>
+      </ul>
+
+      <h4>Posters &amp; Presentations</h4>
+      <ul class="pubs">
+        <li>
+          <span class="yr">2026</span>
+          <div>
+            <div class="title">Policy &amp; Advocacy Around the World</div>
+            <div class="venue">Tanner Conference, Wellesley College</div>
+          </div>
+        </li>
+        <li>
+          <span class="yr">2025</span>
+          <div>
+            <div class="title">EthicsBot: Scaling Ethical Support for Computer Science Research</div>
+            <div class="venue">Consortium for Computing Sciences in Colleges, Northeast Region (CCSCNE), Amherst, MA</div>
+          </div>
+        </li>
+        <li>
+          <span class="yr">2025</span>
+          <div>
+            <div class="title">Problem Solving in Computing Ethics</div>
+            <div class="venue">Tanner Conference, Wellesley College</div>
+          </div>
+        </li>
+      </ul>
     </section>
 
-    <!-- PRAXIS & PROJECTS -->
-    <section id="praxis">
-      <h2>Praxis & Public Policy</h2>
-      
-      <div class="item">
-        <div class="item-header">
-          <span class="item-title">Control Arms (Geneva) — Coordination & Design</span>
-          <span class="item-meta">Albright Institute Fellow</span>
-        </div>
-        <p class="item-desc">
-          Restructured frontend web assets to optimize low-bandwidth accessibility for international delegates in developing nations. Facilitated consultations on gender-based violence across the Asia-Pacific, Africa, and Latin America to align regional practice with UN policy.
-        </p>
-      </div>
+   ===================== OTHER EXPERIENCES ===================== -->
+    <!-- <section id="experience">
+      <h2>Other Experiences</h2>
 
-      <div class="item">
-        <div class="item-header">
-          <span class="item-title">Interactive Web Cookies Privacy Tool</span>
-          <span class="item-meta">Streamlit / Python</span>
-        </div>
-        <p class="item-desc">
-          Co-designed an open-source interactive web application deployed on Streamlit, allowing users to upload browser data and engage with dynamic visual representations of digital tracking and data privacy.
-        </p>
-      </div>
+      <h4 style="margin-top:0">Policy &amp; Advocacy</h4>
+      <ul class="xp">
+        <li>
+          <span class="yr">2026</span>
+          <div>
+            <span class="role">Policy Intern</span> · <span class="org">Control Arms</span>
+            <p>Geneva-based NGO coalition of more than 150 members working to prevent the human suffering caused by irresponsible arms transfers.</p>
+          </div>
+        </li>
+        <li>
+          <span class="yr">2025 – 26</span>
+          <div>
+            <span class="role">Fellow</span> · <span class="org">Madeleine Korbel Albright Institute for Global Affairs</span>
+            <p>Selected as one of 40 fellows, and one of 6 political science research fellows.</p>
+          </div>
+        </li>
+      </ul>
 
-      <div class="item">
-        <div class="item-header">
-          <span class="item-title">CS Department Inclusivity Curriculum Module</span>
-          <span class="item-meta">Wellesley College</span>
-        </div>
-        <p class="item-desc">
-          Initiated and authored a curriculum module examining power, privilege, and oppressive systems within computer science, integrated into intermediate computer science coursework.
-        </p>
-      </div>
+      <h4>Teaching &amp; Outreach</h4>
+      <ul class="xp">
+        <li>
+          <span class="yr">2026 – </span>
+          <div>
+            <span class="role">Grader, STAT 318: Regression Analysis and Statistical Models</span> · <span class="org">Wellesley College</span>
+            <p>Selected by Prof. Wendy Wang.</p>
+          </div>
+        </li>
+        <li>
+          <span class="yr">2025</span>
+          <div>
+            <span class="role">Workshop Lead: Web Cookies &amp; Digital Privacy</span> · <span class="org">LEED Lab, Wellesley College</span>
+            <p>Created and led a hands-on workshop (June and October 2025) that used interactive Streamlit visualizations to show how websites track users.</p>
+          </div>
+        </li>
+        <li>
+          <span class="yr">2024 – </span>
+          <div>
+            <span class="role">Community Inclusion Facilitator</span> · <span class="org">Office of Intercultural Education, Wellesley College</span>
+          </div>
+        </li>
+        <li>
+          <span class="yr">2020 – 23</span>
+          <div>
+            <span class="role">English Tutor</span> · <span class="org">National Honor Society, Shanghai</span>
+          </div>
+        </li>
+      </ul>
+
+      <h4>Work</h4>
+      <ul class="xp">
+        <li>
+          <span class="yr">2025</span>
+          <div><span class="role">Summer Research Assistant</span> · <span class="org">Wellesley College Science Center</span></div>
+        </li>
+        <li>
+          <span class="yr">2024</span>
+          <div><span class="role">Arts Administration Research Intern</span> · <span class="org">Benvenuti Arts</span></div>
+        </li>
+        <li>
+          <span class="yr">2024</span>
+          <div><span class="role">Education Intern</span> · <span class="org">Chinese-US Women's Foundation (CUSWF)</span></div>
+        </li>
+      </ul>
+
+      <h4>Leadership &amp; Community</h4>
+      <ul class="xp">
+        <li>
+          <span class="yr">2024 – </span>
+          <div><span class="role">Co-Coordinator (President)</span> · <span class="org">Wellesley Asian Alliance Executive Board</span></div>
+        </li>
+        <li>
+          <span class="yr">2024</span>
+          <div><span class="role">Publicity Chair</span> · <span class="org">Wellesley Freestyle Dance Team</span></div>
+        </li>
+        <li>
+          <span class="yr">2024</span>
+          <div><span class="role">Volunteer</span> · <span class="org">Food Security Service Program, Greater Boston</span></div>
+        </li>
+      </ul>
     </section>
 
-    <!-- FOOTER -->
-    <footer>
-      <p>&copy; 2026 Zijing (Crystal) Zhao</p>
-    </footer>
+    -->
+  </main>
 
-  </div>
+  <footer>
+    <div class="wrap">© 2026 Zijing (Crystal) Zhao · Last updated November 2026</div>
+  </footer>
+
+  <script>
+    (function () {
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* ---------- Collapsible sections ---------- */
+      var folds = Array.prototype.slice.call(document.querySelectorAll('.fold'));
+
+      function setOpen(fold, open) {
+        fold.classList.toggle('is-open', open);
+        fold.querySelector('.fold-toggle').setAttribute('aria-expanded', String(open));
+        // Keep links inside a closed section out of the tab order.
+        fold.querySelector('.fold-body').inert = !open;
+      }
+
+      folds.forEach(function (fold) {
+        setOpen(fold, false);
+        fold.querySelector('.fold-toggle').addEventListener('click', function () {
+          setOpen(fold, !fold.classList.contains('is-open'));
+        });
+        fold.querySelector('.fold-close').addEventListener('click', function () {
+          setOpen(fold, false);
+          fold.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+          fold.querySelector('.fold-toggle').focus({ preventScroll: true });
+        });
+      });
+
+      // Open a section at full height straight away (skipping the expand animation), so the
+      // page is already tall enough for the browser to scroll the section to the top.
+      function openInstantly(fold) {
+        var body = fold.querySelector('.fold-body');
+        body.style.transition = 'none';
+        setOpen(fold, true);
+        void body.offsetHeight; // apply the open height now
+        body.style.transition = '';
+      }
+
+      // Opening a link like #writing (a shared URL, or Back/Forward) opens that section too.
+      function openFromHash() {
+        var target = location.hash && document.getElementById(location.hash.slice(1));
+        if (target && target.classList.contains('fold')) openInstantly(target);
+      }
+      openFromHash();
+      window.addEventListener('hashchange', openFromHash);
+
+      /* ---------- Research: flip cards + arrows ---------- */
+      var rTrack = document.querySelector('.r-track');
+      if (rTrack) {
+        var rCards = Array.prototype.slice.call(rTrack.querySelectorAll('.r-card'));
+        var rPrev = document.querySelector('.r-prev');
+        var rNext = document.querySelector('.r-next');
+        var rIndex = 1; // start past the first (Albright) card, so it waits off to the left
+
+        function perView() { return parseInt(getComputedStyle(rTrack).getPropertyValue('--per'), 10) || 3; }
+
+        function showFrom(i, smooth) {
+          var per = perView();
+          var max = Math.max(0, rCards.length - per);
+          rIndex = Math.max(0, Math.min(i, max));
+          var step = rCards.length > 1 ? rCards[1].offsetLeft - rCards[0].offsetLeft : 0;
+          rTrack.scrollTo({ left: rIndex * step, behavior: smooth && !reduceMotion ? 'smooth' : 'auto' });
+          rPrev.disabled = rIndex === 0;
+          rNext.disabled = rIndex === max;
+          // Cards out of view can't be tabbed to.
+          rCards.forEach(function (card, k) { card.inert = k < rIndex || k >= rIndex + per; });
+        }
+
+        rPrev.addEventListener('click', function () { showFrom(rIndex - 1, true); });
+        rNext.addEventListener('click', function () { showFrom(rIndex + 1, true); });
+        // Re-align when the layout changes (e.g. 3 cards per row on desktop, 2 on tablets, 1 on phones).
+        if ('ResizeObserver' in window) {
+          new ResizeObserver(function () { showFrom(rIndex, false); }).observe(rTrack);
+        } else {
+          window.addEventListener('resize', function () { showFrom(rIndex, false); });
+        }
+        showFrom(rIndex, false);
+
+        rCards.forEach(function (card) {
+          var front = card.querySelector('.r-front');
+          var back = card.querySelector('.r-back');
+
+          function flip(toBack) {
+            card.classList.toggle('is-flipped', toBack);
+            front.setAttribute('aria-expanded', String(toBack));
+            front.inert = toBack;
+            back.inert = !toBack;
+            (toBack ? back : front).focus({ preventScroll: true });
+          }
+          back.inert = true;
+
+          front.addEventListener('click', function () { flip(true); });
+          card.querySelector('.r-flipback').addEventListener('click', function () { flip(false); });
+          // Clicking anywhere on the back (except a link) flips it back too.
+          back.addEventListener('click', function (e) {
+            if (!e.target.closest('a, .r-flipback')) flip(false);
+          });
+        });
+      }
+      /* ---------- Star menu ---------- */
+      var menuBtn = document.querySelector('.menu-toggle');
+      var menu = document.getElementById('site-menu');
+
+      function setMenu(open) {
+        menu.classList.toggle('open', open);
+        menuBtn.setAttribute('aria-expanded', String(open));
+        menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        menu.inert = !open;
+      }
+      setMenu(false);
+
+      menuBtn.addEventListener('click', function () {
+        var open = !menu.classList.contains('open');
+        setMenu(open);
+        if (open) menu.querySelector('a').focus();
+      });
+
+      menu.addEventListener('click', function (e) {
+        var link = e.target.closest('a');
+        if (!link) return;
+        var id = link.getAttribute('href');
+        setMenu(false);
+        if (id.charAt(0) !== '#') return;
+        var target = document.getElementById(id.slice(1));
+        if (target && target.classList.contains('fold')) {
+          e.preventDefault();
+          openInstantly(target);
+          history.pushState(null, '', id);
+          target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+        }
+      });
+
+      document.addEventListener('click', function (e) {
+        if (menu.classList.contains('open') && !menu.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false);
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && menu.classList.contains('open')) {
+          setMenu(false);
+          menuBtn.focus();
+        }
+      });
+
+    })();
+  </script>
 
 </body>
+
 </html>
