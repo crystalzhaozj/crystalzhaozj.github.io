@@ -3,12 +3,13 @@
    italic lead sit to the right, and the body text runs in a narrower, indented column. */
 
 :root {
-  --paper: #fbfaf7;
-  --ink: #1d2321;
-  --muted: #5b6461;
-  --rule: #e3dfd6;
-  --accent: #2e5e4e;
-  --accent-soft: #e8efe9;
+  --paper: #fbfdfc;
+  --ink: #14231e;
+  --muted: #52625c;
+  --rule: #dbe6e1;
+  --accent: #003828;       /* deep green: links and headings */
+  --accent-mid: #468b78;   /* lines and markers */
+  --accent-soft: #e6f0ec;
   --heading: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --text: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --hang: 120px;      /* how far the lead and section headings sit left of the body text */
@@ -33,8 +34,6 @@
 }
 .paper-nav a, .paper-foot a { text-decoration: none; }
 .paper-home { color: var(--ink) !important; font-family: var(--heading); font-weight: 600; }
-.paper-back span { display: inline-block; transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
-.paper-back:hover span { transform: translateX(-4px); }
 .paper-foot { margin-top: 96px; border-top: 1px solid var(--rule); padding-bottom: 56px; }
 
 /* ---------- The page grid ---------- */
@@ -90,7 +89,7 @@
 .paper-body li > ul { margin: 0.6em 0 0; }
 .paper-body blockquote {
   margin: 0 0 2em; padding: 0 0 0 1.4em;
-  border-left: 2px solid var(--accent); color: var(--muted); font-style: italic;
+  border-left: 2px solid var(--accent-mid); color: var(--muted); font-style: italic;
 }
 .paper-body hr { border: 0; margin: 2.6em 0; text-align: center; }
 .paper-body hr::after { content: "·   ·   ·"; white-space: pre; color: var(--muted); letter-spacing: 0.2em; }
@@ -128,9 +127,4 @@
   .paper-lead { grid-column: 1; grid-row: 3; font-size: 1.15rem; margin-bottom: 36px; }
   .paper-body { grid-column: 1; grid-row: 4; font-size: 1rem; }
   .paper-body h2 { margin-left: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .paper-back span { transition: none; }
-  .paper-back:hover span { transform: none; }
 }

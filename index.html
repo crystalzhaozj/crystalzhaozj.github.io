@@ -17,17 +17,22 @@
   <script>document.documentElement.classList.add('js');</script>
   <style>
     :root {
-      --paper: #fbfaf7;
-      --ink: #1d2321;
-      --muted: #5b6461;
-      --rule: #e3dfd6;
-      --accent: #2e5e4e;
-      --accent-dark: #244b3e;
-      --accent-soft: #e8efe9;
+      /* Palette: #003828 (deep), #468B78 (mid), #6FA798 (light). The deep green carries text and
+         links; the mid and light greens are for lines, icons, stars and tints, where contrast needs are lower. */
+      --paper: #fbfdfc;
+      --ink: #14231e;
+      --muted: #52625c;
+      --rule: #dbe6e1;
+      --accent: #003828;
+      --accent-dark: #468b78;
+      --accent-mid: #468b78;
+      --accent-light: #6fa798;
+      --accent-soft: #e6f0ec;
       --serif: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       /* headings */
       --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --ease: cubic-bezier(.2, .8, .2, 1);
+      --ease: ease;
+      --t: .25s;
     }
 
     * {
@@ -76,7 +81,7 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(251, 250, 247, 0.92);
+      background: rgba(251, 253, 252, 0.92);
       backdrop-filter: blur(6px);
       border-bottom: 1px solid var(--rule);
     }
@@ -110,31 +115,21 @@
       border-radius: 50%;
       color: var(--accent);
       cursor: pointer;
-      transition: transform .35s var(--ease), background-color .2s, border-color .2s;
+      transition: background-color var(--t), border-color var(--t);
     }
 
     .menu-toggle svg {
       width: 24px;
       height: 24px;
-      transition: transform .45s var(--ease);
     }
 
     .menu-toggle:hover {
-      transform: scale(1.12);
       background: var(--accent-soft);
-    }
-
-    .menu-toggle:hover svg {
-      transform: rotate(45deg);
     }
 
     .menu-toggle[aria-expanded="true"] {
       background: var(--accent-soft);
       border-color: var(--rule);
-    }
-
-    .menu-toggle[aria-expanded="true"] svg {
-      transform: rotate(135deg);
     }
 
     .menu {
@@ -146,19 +141,16 @@
       background: #fff;
       border: 1px solid var(--rule);
       border-radius: 10px;
-      box-shadow: 0 12px 32px rgba(29, 35, 33, 0.12);
+      box-shadow: 0 12px 32px rgba(0, 56, 40, 0.12);
       opacity: 0;
       visibility: hidden;
-      transform: translateY(-8px) scale(.97);
-      transform-origin: top right;
-      transition: opacity .2s ease, transform .25s var(--ease), visibility 0s linear .25s;
+      transition: opacity var(--t), visibility 0s linear var(--t);
     }
 
     .menu.open {
       opacity: 1;
       visibility: visible;
-      transform: none;
-      transition: opacity .2s ease, transform .25s var(--ease), visibility 0s;
+      transition: opacity var(--t), visibility 0s;
     }
 
     .menu ul {
@@ -178,13 +170,12 @@
       font-family: var(--serif);
       font-size: 1rem;
       font-weight: 500;
-      transition: background-color .2s, transform .25s var(--ease), color .2s;
+      transition: background-color var(--t), color var(--t);
     }
 
     .menu a:hover {
       background: var(--accent-soft);
       color: var(--accent);
-      transform: translateX(4px) scale(1.03);
     }
 
     .menu .plus {
@@ -248,7 +239,7 @@
 
     .about {
       display: grid;
-      grid-template-columns: 260px 1fr;
+      grid-template-columns: 340px 1fr;
       gap: 48px;
       align-items: start;
     }
@@ -284,11 +275,10 @@
       height: 40px;
       border-radius: 50%;
       text-decoration: none;
-      transition: transform .3s var(--ease), background-color .2s;
+      transition: background-color var(--t);
     }
 
     .contact-links a:hover {
-      transform: scale(1.18);
       background: var(--accent-soft);
     }
 
@@ -312,13 +302,11 @@
       border-radius: 6px;
       font-weight: 500;
       font-size: 0.92rem;
-      transition: transform .3s var(--ease), background-color .2s, box-shadow .3s;
+      transition: background-color var(--t);
     }
 
     .btn:hover {
       background: var(--accent-dark);
-      transform: scale(1.04);
-      box-shadow: 0 6px 18px rgba(46, 94, 78, 0.25);
     }
 
     .btn svg {
@@ -370,7 +358,7 @@
     .fold-toggle .rule {
       height: 1px;
       background: var(--rule);
-      transition: background-color .3s;
+      transition: background-color var(--t);
     }
 
     .fold-toggle .rule.short {
@@ -389,23 +377,23 @@
       font-weight: 600;
       font-size: 1.7rem;
       letter-spacing: -0.01em;
-      transition: transform .35s var(--ease), color .2s;
+      transition: transform var(--t), color var(--t);
     }
 
     .chev {
       width: 20px;
       height: 20px;
-      color: var(--accent);
-      transition: transform .4s var(--ease);
+      color: var(--accent-mid);
+      transition: transform var(--t);
     }
 
     .fold-toggle:hover .fold-label {
-      transform: scale(1.06);
+      transform: scale(1.04);
       color: var(--accent);
     }
 
     .fold-toggle:hover .rule {
-      background: var(--accent);
+      background: var(--accent-light);
     }
 
     .fold.is-open .chev {
@@ -429,7 +417,7 @@
     .fold-body {
       display: grid;
       grid-template-rows: 1fr;
-      transition: grid-template-rows .5s var(--ease);
+      transition: grid-template-rows .35s var(--ease);
     }
 
     .fold-inner {
@@ -451,18 +439,6 @@
       grid-template-rows: 1fr;
     }
 
-    .js .fold-content {
-      opacity: 0;
-      transform: translateY(-6px);
-      transition: opacity .3s ease, transform .4s var(--ease);
-    }
-
-    .js .fold.is-open .fold-content {
-      opacity: 1;
-      transform: none;
-      transition-delay: .08s;
-    }
-
     .fold-close {
       display: flex;
       align-items: center;
@@ -477,7 +453,7 @@
       letter-spacing: 0.06em;
       text-transform: uppercase;
       cursor: pointer;
-      transition: transform .3s var(--ease), color .2s, border-color .2s, background-color .2s;
+      transition: color var(--t), border-color var(--t), background-color var(--t);
     }
 
     .fold-close svg {
@@ -486,7 +462,6 @@
     }
 
     .fold-close:hover {
-      transform: scale(1.07);
       color: var(--accent);
       border-color: var(--accent);
       background: var(--accent-soft);
@@ -591,12 +566,6 @@
       align-self: flex-start;
       font-weight: 500;
       font-size: 0.9rem;
-      transition: transform .3s var(--ease);
-      transform-origin: left center;
-    }
-
-    .entry-links a:hover {
-      transform: scale(1.04);
     }
 
     .entry-side {
@@ -606,11 +575,11 @@
     .entry-media {
       display: block;
       aspect-ratio: 4 / 3;
-      background: #f1efe9;
+      background: var(--accent-soft);
       border: 1px solid var(--rule);
       border-radius: 8px;
       overflow: hidden;
-      transition: transform .4s var(--ease), box-shadow .4s var(--ease);
+      transition: transform var(--t);
     }
 
     .entry-media img {
@@ -621,8 +590,7 @@
     }
 
     a.entry-media:hover {
-      transform: scale(1.04);
-      box-shadow: 0 14px 34px rgba(29, 35, 33, 0.14);
+      transform: scale(1.02);
     }
 
     .media-placeholder {
@@ -638,9 +606,13 @@
     .r-controls {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-end;
       gap: 16px;
       margin: 0 0 6px;
+    }
+
+    .r-controls[hidden] {
+      display: none;
     }
 
     .r-tip {
@@ -665,7 +637,7 @@
       border-radius: 50%;
       color: var(--ink);
       cursor: pointer;
-      transition: transform .3s var(--ease), background-color .2s, border-color .2s, color .2s, opacity .2s;
+      transition: background-color var(--t), border-color var(--t), color var(--t), opacity var(--t);
     }
 
     .r-arrow svg {
@@ -674,7 +646,6 @@
     }
 
     .r-arrow:hover:not(:disabled) {
-      transform: scale(1.1);
       background: var(--accent-soft);
       border-color: var(--accent);
       color: var(--accent);
@@ -698,20 +669,20 @@
 
     .r-card {
       flex: 0 0 calc((100% - (var(--per) - 1) * var(--gap)) / var(--per));
-      height: 516px;
+      height: 384px;
       perspective: 1400px;
-      transition: transform .35s var(--ease);
+      transition: transform var(--t);
     }
 
     .r-card:hover {
-      transform: scale(1.03);
+      transform: scale(1.02);
     }
 
     .r-inner {
       position: relative;
       height: 100%;
       transform-style: preserve-3d;
-      transition: transform .7s var(--ease);
+      transition: transform .5s var(--ease);
     }
 
     .r-card.is-flipped .r-inner {
@@ -723,29 +694,88 @@
       inset: 0;
       -webkit-backface-visibility: hidden;
       backface-visibility: hidden;
-      border: 1px solid var(--ink);
-      background: var(--paper);
+      border: 1px solid var(--accent);
+      background: #fff;
     }
 
+    /* Hide the face turned away halfway through the flip, so the embedded slides never show through. */
+    .r-back,
+    .r-card.is-flipped .r-front {
+      visibility: hidden;
+      transition: visibility 0s linear .25s;
+    }
+
+    .r-card.is-flipped .r-back {
+      visibility: visible;
+    }
+
+    /* Front: tag, title, dates, description, lab, supervisor, left-aligned. The title and description
+       get fixed heights so the dates, lab and supervisor line up across all the cards. */
     .r-front {
       display: flex;
       flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      gap: 14px;
       width: 100%;
-      padding: 26px 26px 28px;
+      padding: 24px 24px 24px;
       font: inherit;
       color: inherit;
       text-align: left;
       cursor: pointer;
     }
 
-    .r-num {
-      font-family: var(--serif);
-      font-weight: 500;
-      font-size: 2.5rem;
-      line-height: 1;
-      letter-spacing: -0.02em;
-      color: #bdb59c;
+    .r-front--static {
+      cursor: default;
     }
+
+    .r-tag {
+      display: inline-block;
+      padding: 3px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .r-title {
+      height: calc(3 * 1.3em);   /* room for three lines */
+      margin-top: 4px;
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: 1.05rem;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      color: var(--accent);
+    }
+
+    .r-dates {
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .r-desc {
+      height: calc(4 * 1.5em);   /* at most four lines */
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+
+    .r-lab {
+      margin-top: auto;   /* always at the bottom of the card */
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+
 
     .r-icon,
     .r-flipback svg {
@@ -755,39 +785,27 @@
 
     .r-icon {
       position: absolute;
-      top: 26px;
-      right: 24px;
-      color: var(--muted);
-      transition: transform .5s var(--ease), color .2s;
+      top: 16px;
+      right: 16px;
+      color: var(--accent-light);
+      transition: color var(--t);
     }
 
     .r-front:hover .r-icon {
-      transform: rotate(180deg);
-      color: var(--accent);
+      color: var(--accent-mid);
     }
 
-    .r-focus {
-      margin-top: auto;
-      text-align: right;
-      font-family: var(--serif);
-      font-weight: 600;
-      font-size: 1.4rem;
-      line-height: 1.22;
-      letter-spacing: -0.01em;
-    }
 
-    .r-org {
-      margin-top: 12px;
-      text-align: right;
-      color: var(--muted);
-      font-size: 0.8rem;
-    }
+
+
 
     .r-back {
+      display: flex;
+      flex-direction: column;
       transform: rotateY(180deg);
       background: #fff;
       border-color: var(--accent);
-      padding: 20px 20px 16px;
+      padding: 16px 20px 14px;
       overflow-y: auto;
       overscroll-behavior: contain;
     }
@@ -831,7 +849,7 @@
     }
 
     .r-back .entry-links {
-      margin-top: 10px;
+      margin-top: 6px;
       gap: 4px;
     }
 
@@ -843,19 +861,102 @@
       font-size: 0.8rem;
     }
 
-    .r-flipback {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 12px;
+    /* Backs with a poster or slide: the image fills the card; click it to enlarge. */
+    .r-zoom {
+      flex: 1 1 auto;
+      min-height: 0;
       padding: 0;
-      background: none;
-      border: 0;
+      border: 1px solid var(--rule);
+      background: var(--accent-soft);
+      cursor: zoom-in;
+    }
+
+    .r-zoom img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .r-hint {
+      margin: 2px 34px 12px 0 !important;
       color: var(--muted);
+      font-size: 0.78rem !important;
+    }
+
+
+    /* Advisors sit at the bottom of each card's back. */
+    .r-advisor {
+      margin: auto 0 0 !important;
+      padding-top: 10px;
+      color: var(--muted);
+      font-size: 0.78rem !important;
+      line-height: 1.45 !important;
+    }
+
+    .r-back--text .r-tag {
+      align-self: flex-start;
+    }
+
+    .r-back--text h3 {
+      margin-top: 10px;
+    }
+
+    .r-note {
+      color: var(--muted);
+    }
+
+    /* EthicsBot back: the paper, then the slides, then the workshop. */
+    .r-back--paper .r-tag {
+      align-self: flex-start;
+    }
+
+    .r-back--paper h3 {
+      margin-top: 8px;
+      font-size: 0.9rem;
+    }
+
+    .r-back--paper h3 a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .r-back--paper h3 a:hover {
+      text-decoration: underline;
+    }
+
+    .r-embed {
+      flex: 0 0 auto;
+      align-self: flex-start;
+      height: 108px;
+      max-width: 100%;
+      aspect-ratio: 16 / 9;
+      margin: 4px 0 0;
+      border: 1px solid var(--rule);
+      background: var(--accent-soft);
+    }
+
+    .r-embed iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .r-flipback {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      background: #fff;
+      border: 0;
+      border-radius: 50%;
+      color: var(--accent-light);
       cursor: pointer;
-      font: 500 0.76rem var(--sans);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
     }
 
     .r-flipback:hover {
@@ -863,9 +964,19 @@
     }
 
     .r-flipback svg {
-      width: 14px;
-      height: 14px;
+      width: 18px;
+      height: 18px;
     }
+
+
+
+
+
+
+
+
+
+
 
     /* Without JavaScript: show every card's full description, side-scrolling. */
     html:not(.js) .r-controls {
@@ -880,7 +991,7 @@
       height: auto;
     }
 
-    html:not(.js) .r-front,
+    html:not(.js) .r-icon,
     html:not(.js) .r-flipback {
       display: none;
     }
@@ -888,33 +999,60 @@
     html:not(.js) .r-face {
       position: static;
       transform: none;
+      visibility: visible;
+    }
+
+    html:not(.js) .r-zoom {
+      pointer-events: none;
+    }
+
+    /* ---------- Lightbox ---------- */
+    .lightbox {
+      max-width: min(1100px, 94vw);
+      max-height: 92vh;
+      padding: 0;
+      border: 0;
+      border-radius: 8px;
+      background: #fff;
+      cursor: zoom-out;
+    }
+
+    .lightbox::backdrop {
+      background: rgba(0, 56, 40, 0.72);
+    }
+
+    .lightbox img {
+      display: block;
+      max-width: 100%;
+      max-height: 92vh;
+      object-fit: contain;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--accent);
+      cursor: pointer;
+    }
+
+    .lightbox-close svg {
+      width: 18px;
+      height: 18px;
     }
 
     /* ---------- Writing (subsections of dated lists) ---------- */
-    .writing-group+.writing-group {
-      margin-top: 44px;
-    }
 
-    .group-title {
-      margin: 0 0 20px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--rule);
-      font-family: var(--serif);
-      font-weight: 600;
-      font-size: 1rem;
-      color: var(--accent);
-    }
 
-    /* Spotlight: the first subsection (On Feminism & Sexuality) sits on a tinted panel. */
-    .writing-group--feminism {
-      background: var(--accent-soft);
-      border-radius: 12px;
-      padding: 28px 32px 4px;
-    }
 
-    .writing-group--feminism .group-title {
-      border-bottom-color: rgba(46, 94, 78, 0.18);
-    }
 
     .papers {
       list-style: none;
@@ -923,15 +1061,36 @@
       max-width: 720px;
     }
 
+    /* Columns: star (Feminism & Sexuality only), date, title + description. */
     .papers li {
       display: grid;
-      grid-template-columns: 64px minmax(0, 1fr);
-      column-gap: 24px;
-      padding: 0 0 30px;
+      grid-template-columns: 14px 52px minmax(0, 1fr);
+      column-gap: 10px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .papers li[hidden] {
+      display: none;
+    }
+
+    .papers .mark {
+      grid-column: 1;
+      grid-row: 1;
+      padding-top: 4px;
+      color: var(--accent-mid);
+    }
+
+    .papers .mark .star {
+      display: block;
+      width: 12px;
+      height: 12px;
     }
 
     .papers .when {
-      color: var(--accent);
+      grid-column: 2;
+      grid-row: 1;
+      color: var(--muted);
       font-size: 0.9rem;
       font-weight: 500;
       font-variant-numeric: tabular-nums;
@@ -942,9 +1101,10 @@
     .papers .title {
       font-family: var(--serif);
       font-weight: 500;
-      font-size: 1.1rem;
-      line-height: 1.4;
+      font-size: 1.02rem;
+      line-height: 1.35;
       margin: 0;
+      grid-column: 3;
       justify-self: start;
     }
 
@@ -952,20 +1112,107 @@
       display: inline-block;
       color: var(--ink);
       text-decoration: none;
-      transform-origin: left center;
-      transition: transform .3s var(--ease), color .2s;
+      transition: color var(--t);
     }
 
     .papers .title a:hover {
-      transform: scale(1.04);
       color: var(--accent);
     }
 
     .papers .desc {
-      grid-column: 2;
-      margin: 4px 0 0;
+      grid-column: 3;
+      margin: 0;
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+
+    .papers .ext {
+      margin-left: 4px;
+      color: var(--accent-mid);
+      font-size: 0.85em;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    /* The writing statement */
+    .w-statement {
+      max-width: 660px;
+      margin: 0 0 34px;
+      padding-left: 20px;
+      border-left: 2px solid var(--accent-light);
+    }
+
+    .w-statement p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .w-statement .w-lead {
+      margin-bottom: 10px;
+      color: var(--accent);
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 1.22rem;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+    }
+
+    /* Theme filter row */
+    .w-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 34px;
+      margin: 0 0 16px;
+    }
+
+    /* Theme buttons read as underlined words; the selected one is darker with a thicker line. */
+    .w-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 0;
+      border: 0;
+      background: none;
+      color: var(--muted);
+      font: 500 0.86rem var(--sans);
+      text-decoration: underline;
+      text-decoration-color: var(--accent-light);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 5px;
+      cursor: pointer;
+      transition: color var(--t);
+    }
+
+    .w-chip:hover {
+      color: var(--accent);
+    }
+
+    .w-chip[aria-pressed="true"] {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration-color: var(--accent);
+      text-decoration-thickness: 2px;
+    }
+
+    .w-chip .star {
+      width: 11px;
+      height: 11px;
+      color: var(--accent-mid);
+    }
+
+    html:not(.js) .w-filters {
+      display: none;
     }
 
     .papers .soon {
@@ -992,10 +1239,10 @@
       height: 100%;
       object-fit: cover;
       background:
-        radial-gradient(circle at 18% 30%, rgba(214, 168, 120, .55) 0 18%, transparent 19%),
-        radial-gradient(circle at 78% 70%, rgba(46, 94, 78, .55) 0 22%, transparent 23%),
-        radial-gradient(circle at 60% 18%, rgba(160, 60, 60, .35) 0 12%, transparent 13%),
-        linear-gradient(120deg, #e8efe9, #f3e9dc 55%, #e3dfd6);
+        radial-gradient(circle at 18% 30%, rgba(111, 167, 152, .55) 0 18%, transparent 19%),
+        radial-gradient(circle at 78% 70%, rgba(70, 139, 120, .55) 0 22%, transparent 23%),
+        radial-gradient(circle at 60% 18%, rgba(0, 56, 40, .35) 0 12%, transparent 13%),
+        linear-gradient(120deg, #e6f0ec, #f4f9f7 55%, #dbe6e1);
     }
 
     .statement-card {
@@ -1007,7 +1254,7 @@
       padding: 22px 24px;
       background: rgba(255, 255, 255, 0.94);
       border-radius: 10px;
-      box-shadow: 0 10px 30px rgba(29, 35, 33, 0.1);
+      box-shadow: 0 10px 30px rgba(0, 56, 40, 0.1);
     }
 
     .statement-card .kicker {
@@ -1045,12 +1292,11 @@
       border: 1px solid var(--rule);
       border-radius: 12px;
       overflow: hidden;
-      transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+      transition: transform var(--t);
     }
 
     .g-card:hover {
-      transform: scale(1.03);
-      box-shadow: 0 14px 34px rgba(29, 35, 33, 0.12);
+      transform: scale(1.02);
     }
 
     .g-media {
@@ -1072,15 +1318,15 @@
     }
 
     .g-media--dance {
-      background: linear-gradient(135deg, #2e5e4e, #6f9a86);
+      background: linear-gradient(135deg, #003828, #468b78);
     }
 
     .g-media--theater {
-      background: linear-gradient(135deg, #7a3b3b, #c98b6b);
+      background: linear-gradient(135deg, #468b78, #6fa798);
     }
 
     .g-media--justice {
-      background: linear-gradient(135deg, #3d4f7a, #8aa0c8);
+      background: linear-gradient(135deg, #003828, #6fa798);
     }
 
     .g-media .play {
@@ -1091,11 +1337,6 @@
       place-items: center;
       background: rgba(255, 255, 255, 0.22);
       backdrop-filter: blur(2px);
-      transition: transform .35s var(--ease);
-    }
-
-    .g-card:hover .play {
-      transform: scale(1.12);
     }
 
     .g-media .play svg {
@@ -1166,7 +1407,7 @@
       }
 
       .about-photo {
-        max-width: 260px;
+        max-width: 340px;
         margin: 0 auto;
         width: 100%;
       }
@@ -1194,16 +1435,21 @@
       }
 
       .papers li {
-        grid-template-columns: 1fr;
+        grid-template-columns: 14px minmax(0, 1fr);
       }
 
-      .writing-group--feminism {
-        padding: 22px 20px 2px;
+      .papers .when {
+        grid-column: 2;
       }
 
+      .papers .title,
       .papers .desc {
-        grid-column: 1;
+        grid-column: 2;
+        grid-row: auto;
       }
+
+
+
 
       .statement-card {
         justify-self: center;
@@ -1230,22 +1476,10 @@
         animation: none !important;
       }
 
-      .menu-toggle:hover,
-      .menu a:hover,
-      .contact-links a:hover,
-      .btn:hover,
       .fold-toggle:hover .fold-label,
-      .fold-close:hover,
-      .entry-links a:hover,
       a.entry-media:hover,
-      .papers .title a:hover,
       .r-card:hover,
-      .r-arrow:hover:not(:disabled),
-      .r-front:hover .r-icon,
-      .g-card:hover,
-      .g-card:hover .play,
-      .menu-toggle svg,
-      .menu-toggle:hover svg {
+      .g-card:hover {
         transform: none !important;
       }
     }
@@ -1260,8 +1494,7 @@
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path
-            d="M12 1.5c.5 4.9 1.6 7.6 3.3 9.2 1.7 1.7 4.3 2.8 7.2 3.3-2.9.5-5.5 1.6-7.2 3.3-1.7 1.6-2.8 4.3-3.3 9.2-.5-4.9-1.6-7.6-3.3-9.2C7 15.6 4.4 14.5 1.5 14c2.9-.5 5.5-1.6 7.2-3.3C10.4 9.1 11.5 6.4 12 1.5Z"
-            transform="translate(0 -2)" />
+            d="M12 1.9 14.47 9.5h7.99l-6.47 4.7 2.48 7.6L12 17.1l-6.47 4.7 2.48-7.6-6.47-4.7h7.99Z" />
         </svg>
       </button>
       <nav id="site-menu" class="menu" aria-label="Main">
@@ -1322,7 +1555,7 @@
             </svg>
             Download CV (PDF)
           </a>
-          <p class="cv-meta">Last updated November 2026</p>
+          <p class="cv-meta">Last updated December 2026</p>
         </div>
         <div class="bio">
           <p>
@@ -1365,10 +1598,10 @@
         <div class="fold-inner">
           <div class="fold-content">
             <!-- Research cards. Four cards, three shown at a time: the Albright card sits off to the left
-                 until the left arrow is clicked. Clicking a card flips it to show the full description. -->
-            <div class="r-carousel">
+                 until the left arrow is clicked. Everything about the project is on the front; cards with
+                 something more to show (a poster, slides, the paper) flip when clicked. -->
+            <div class="r-carousel" data-start="1">
               <div class="r-controls">
-                <p class="r-tip">Click a card to flip it.</p>
                 <div class="r-arrows">
                   <button class="r-arrow r-prev" type="button" aria-label="Show earlier research">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -1390,7 +1623,6 @@
                 <li class="r-card">
                   <div class="r-inner">
                     <button class="r-face r-front" type="button" aria-expanded="false" aria-controls="r-back-albright">
-                      <span class="r-num">2025-</span>
                       <span class="r-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                           <path d="M20 11a8 8 0 0 0-14.9-4" />
@@ -1398,39 +1630,25 @@
                           <path d="M4 13a8 8 0 0 0 14.9 4" />
                           <path d="M20 20v-4h-4" />
                         </svg></span>
-                      <span class="r-focus">Systematic Representation Gaps in Political Elites</span>
-                      <span class="r-org">Albright Institute</span>
+                      <span class="r-tag">Political Science</span>
+                      <span class="r-title">Representation Gaps among Turkish Political Elites</span>
+                      <span class="r-dates">2025 – 26</span>
+                      <span class="r-desc">multivariate regression on Turkish elite representation; ethnicity classification of 9,000 politicians (87% accuracy)</span>
+                      <span class="r-lab">Albright Institute, Wellesley College</span>
                     </button>
-                    <div class="r-face r-back" id="r-back-albright" tabindex="-1">
-                      <span class="dates">May 2025</span>
-                      <h3>Representation Gaps among Turkish Political Elites</h3>
-                      <div class="where">Albright Institute Political Science Research Fellow, Wellesley College</div>
-                      <p>
-                        I examined systematic gaps in who is represented among Turkey's political elite, using
-                        multivariate
-                        regression to study how group attributes interact with electoral rules. I built a data
-                        enrichment
-                        pipeline to classify the ethnicity of about 9,000 politicians and validated it against a
-                        hand-coded
-                        sample, reaching 87% accuracy.
-                      </p>
-                      <p class="people">Advisor: Dr. Erzen Oncel</p>
-                      <div class="tags">
-                        <span class="tag">Regression analysis</span>
-                        <span class="tag">Data pipelines</span>
-                        <span class="tag">Comparative politics</span>
-                      </div>
-                      <div class="entry-links">
-                        <a href="albright.png" target="_blank" rel="noopener">View the research poster →</a>
-                      </div>
-                      <button class="r-flipback" type="button"><svg viewBox="0 0 24 24" fill="none"
-                          stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-                          aria-hidden="true">
+                    <div class="r-face r-back r-back--media" id="r-back-albright" tabindex="-1">
+                      <p class="r-hint">Research poster · click to enlarge</p>
+                      <button class="r-zoom" type="button" data-src="albright.png" data-alt="Research poster, Representation Gaps among Turkish Political Elites" aria-label="Enlarge: Research poster, Representation Gaps among Turkish Political Elites">
+                        <img src="albright.png" alt="" loading="lazy">
+                      </button>
+                      <p class="r-advisor">Advisor: Dr. Erzen Oncel</p>
+                      <button class="r-flipback" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                           <path d="M20 11a8 8 0 0 0-14.9-4" />
                           <path d="M4 4v4h4" />
                           <path d="M4 13a8 8 0 0 0 14.9 4" />
                           <path d="M20 20v-4h-4" />
-                        </svg> Flip back</button>
+                        </svg><span class="sr-only">Flip back</span></button>
                     </div>
                   </div>
                 </li>
@@ -1438,7 +1656,6 @@
                 <li class="r-card">
                   <div class="r-inner">
                     <button class="r-face r-front" type="button" aria-expanded="false" aria-controls="r-back-mit">
-                      <span class="r-num">2026–</span>
                       <span class="r-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                           <path d="M20 11a8 8 0 0 0-14.9-4" />
@@ -1446,28 +1663,25 @@
                           <path d="M4 13a8 8 0 0 0 14.9 4" />
                           <path d="M20 20v-4h-4" />
                         </svg></span>
-                      <span class="r-focus">Participatory AI Governance</span>
-                      <span class="r-org">MIT Media Lab</span>
+                      <span class="r-tag">Participatory Research</span>
+                      <span class="r-title">Participatory Action Research for AI Governance in K–12 Education</span>
+                      <span class="r-dates">2026 – present</span>
+                      <span class="r-desc">PAR seminars with K–12 educators across 10 countries; card sorting, empathy mapping &amp; peer algorithmic auditing; youth lessons on Polis</span>
+                      <span class="r-lab">MIT Media Lab, Personal Robots Group</span>
                     </button>
-                    <div class="r-face r-back" id="r-back-mit" tabindex="-1">
-                      <!-- TODO: placeholder. Add a description and links. -->
-                      <span class="dates">2026 – present</span>
-                      <h3>Participatory Action Research for AI Policy in Schools</h3>
-                      <div class="where">MIT Media Lab, Personal Robots Group</div>
-                      <p class="placeholder-text">Project description coming soon.</p>
-                      <p class="people">Supervisor: Dr. Daniella DiPaola</p>
-                      <div class="tags">
-                        <span class="tag">Participatory Action Research</span>
-                        <span class="tag">AI literacy</span>
-                      </div>
-                      <button class="r-flipback" type="button"><svg viewBox="0 0 24 24" fill="none"
-                          stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-                          aria-hidden="true">
+                    <div class="r-face r-back r-back--media" id="r-back-mit" tabindex="-1">
+                      <p class="r-hint">From one of our sessions · click to enlarge</p>
+                      <button class="r-zoom" type="button" data-src="media_lab.png" data-alt="Slide from a participatory action research session, Overview of Auditing" aria-label="Enlarge: Slide from a participatory action research session, Overview of Auditing">
+                        <img src="media_lab.png" alt="" loading="lazy">
+                      </button>
+                      <p class="r-advisor">Supervisor: Dr. Daniella DiPaola</p>
+                      <button class="r-flipback" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                           <path d="M20 11a8 8 0 0 0-14.9-4" />
                           <path d="M4 4v4h4" />
                           <path d="M4 13a8 8 0 0 0 14.9 4" />
                           <path d="M20 20v-4h-4" />
-                        </svg> Flip back</button>
+                        </svg><span class="sr-only">Flip back</span></button>
                     </div>
                   </div>
                 </li>
@@ -1475,7 +1689,6 @@
                 <li class="r-card">
                   <div class="r-inner">
                     <button class="r-face r-front" type="button" aria-expanded="false" aria-controls="r-back-ethicsbot">
-                      <span class="r-num">2025-</span>
                       <span class="r-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                           <path d="M20 11a8 8 0 0 0-14.9-4" />
@@ -1483,41 +1696,36 @@
                           <path d="M4 13a8 8 0 0 0 14.9 4" />
                           <path d="M20 20v-4h-4" />
                         </svg></span>
-                      <span class="r-focus">Research Ethics in CS</span>
-                      <span class="r-org">LEED Lab · CSCW</span>
+                      <span class="r-tag">Research Ethics</span>
+                      <span class="r-title">EthicsBot: Situating Ethics at the Start of Research</span>
+                      <span class="r-dates">2025 – present</span>
+                      <span class="r-desc">prototyping an LLM-powered research ethics tool; 16 think-aloud interviews with CS researchers; thematic analysis</span>
+                      <span class="r-lab">LEED Lab, Wellesley College</span>
                     </button>
-                    <div class="r-face r-back" id="r-back-ethicsbot" tabindex="-1">
-                      <span class="dates">October 2026</span>
-                      <h3>Is AI the Answer? Envisioning LLM Support for Responsible Computer Science Research</h3>
-                      <div class="where">CSCW 2026 Workshop · Salt Lake City</div>
-                      <p>
-                        With LEED Lab, I prototyped and evaluated EthicsBot, an LLM-powered tool that helps computer
-                        science
-                        researchers reason through the ethics of their work. I led 16 think-aloud interviews with CS
-                        researchers
-                        to find gaps in responsible research practice and analyzed them through qualitative coding and
-                        reflexive
-                        thematic analysis.
-                      </p>
+                    <div class="r-face r-back r-back--paper" id="r-back-ethicsbot" tabindex="-1">
+                      <span class="r-tag">CSCW 2026 Workshop Paper</span>
+                      <h3><a href="https://www.ethicsbot.org/papers/cscw26-workshop.pdf" target="_blank" rel="noopener">Is AI
+                          the Answer? Envisioning LLM Support for Responsible Computer Science Research</a></h3>
                       <p class="people"><strong>Zijing Zhao</strong>, Jessica Chen, Eni Mustafaraj, Julie Walsh</p>
-                      <div class="tags">
-                        <span class="tag">Research Ethics</span>
-                        <span class="tag">HAI</span>
+                      <!-- The slides load only when the card is flipped (see the script at the bottom). -->
+                      <div class="r-embed">
+                        <iframe data-src="https://www.canva.com/design/DAHXon0zy3Q/FlbnIyEAdxOa5PMqd7KUCw/view?embed"
+                          title="Workshop presentation slides" allow="fullscreen" allowfullscreen loading="lazy"></iframe>
                       </div>
                       <div class="entry-links">
-                        <a href="https://dl.acm.org/doi/10.1145/3785651.3818814" target="_blank" rel="noopener">Read the
-                          workshop paper →</a>
                         <a href="https://www.canva.com/design/DAHXon0zy3Q/FlbnIyEAdxOa5PMqd7KUCw/view" target="_blank"
-                          rel="noopener">View our workshop presentation →</a>
+                          rel="noopener">view the workshop presentation →</a>
+                        <a href="https://dl.acm.org/doi/10.1145/3785651.3818814" target="_blank"
+                          rel="noopener">about the workshop →</a>
                       </div>
-                      <button class="r-flipback" type="button"><svg viewBox="0 0 24 24" fill="none"
-                          stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-                          aria-hidden="true">
+                      <p class="r-advisor">Advisors: Dr. Eni Mustafaraj, Dr. Julie Walsh, Dr. Spencer Hey</p>
+                      <button class="r-flipback" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                           <path d="M20 11a8 8 0 0 0-14.9-4" />
                           <path d="M4 4v4h4" />
                           <path d="M4 13a8 8 0 0 0 14.9 4" />
                           <path d="M20 20v-4h-4" />
-                        </svg> Flip back</button>
+                        </svg><span class="sr-only">Flip back</span></button>
                     </div>
                   </div>
                 </li>
@@ -1525,7 +1733,6 @@
                 <li class="r-card">
                   <div class="r-inner">
                     <button class="r-face r-front" type="button" aria-expanded="false" aria-controls="r-back-reddit">
-                      <span class="r-num">2026-</span>
                       <span class="r-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                           <path d="M20 11a8 8 0 0 0-14.9-4" />
@@ -1533,35 +1740,27 @@
                           <path d="M4 13a8 8 0 0 0 14.9 4" />
                           <path d="M20 20v-4h-4" />
                         </svg></span>
-                      <span class="r-focus">Normalization of AI Discourse</span>
-                      <span class="r-org">CRED Lab · Independent Study</span>
+                      <span class="r-tag">Computational Social Science</span>
+                      <span class="r-title">AI Skepticism and the Normalization of AI on Reddit</span>
+                      <span class="r-dates">2024 – present</span>
+                      <span class="r-desc">NLP &amp; ML on 76,000 Reddit threads (2018–2026) on AI skepticism and doomerism; mentoring thesis students</span>
+                      <span class="r-lab">CRED Lab, Wellesley College</span>
                     </button>
-                    <div class="r-face r-back" id="r-back-reddit" tabindex="-1">
-                      <span class="dates">2024 – present</span>
-                      <h3>AI Skepticism and the Normalization of AI on Reddit</h3>
-                      <div class="where">Senior Independent Study</div>
-                      <p>
-                        For my senior independent study, I am analyzing Reddit discussions about AI skepticism from 2018
-                        to
-                        2026 to trace how public attitudes toward AI have shifted. Earlier in the lab, I conducted
-                        systematic
-                        literature reviews on alt-right feminist and "mom-hood" movements on algorithmic platforms and
-                        supported thesis students with research design, debugging, and data collection and cleaning.
-                      </p>
-                      <p class="people">Advisor: Dr. Eni Mustafaraj</p>
-                      <div class="tags">
-                        <span class="tag">Computational text analysis</span>
-                        <span class="tag">Online discourse</span>
-                      </div>
-                      <button class="r-flipback" type="button"><svg viewBox="0 0 24 24" fill="none"
-                          stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-                          aria-hidden="true">
+                    <div class="r-face r-back r-back--text" id="r-back-reddit" tabindex="-1">
+                      <span class="r-tag">In Preparation</span>
+                      <h3>Normalization of AI Discourse on Reddit</h3>
+                      <p class="r-note">Working title · with Eni Mustafaraj · for the International Communication
+                        Association Conference</p>
+                      <p class="r-advisor">Advisor: Dr. Eni Mustafaraj</p>
+                      <button class="r-flipback" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                           <path d="M20 11a8 8 0 0 0-14.9-4" />
                           <path d="M4 4v4h4" />
                           <path d="M4 13a8 8 0 0 0 14.9 4" />
                           <path d="M20 20v-4h-4" />
-                        </svg> Flip back</button>
+                        </svg><span class="sr-only">Flip back</span></button>
                     </div>
+
                   </div>
                 </li>
               </ul>
@@ -1579,7 +1778,7 @@
     </section>
 
     <!-- ===================== WRITING ===================== -->
-    <!-- Each title links to the paper's own page in writing/. -->
+    <!-- Each title links to the paper's own page in writing/. Feminism & Sexuality pieces get a star. -->
     <section id="writing" class="fold fold--right">
       <h2>
         <button class="fold-toggle" type="button" aria-expanded="true" aria-controls="writing-body">
@@ -1595,70 +1794,69 @@
       <div class="fold-body" id="writing-body">
         <div class="fold-inner">
           <div class="fold-content">
-            <p>I grapple with political theory to understand the principles that go unnoticed and govern our perceptions, conceptions, and relationships.  
-             My primary medium is writing, though I also enjoy talking and wish to do more of it (see my bilingual podcast on classic literature - a passion project I started with my best friend from high school). </p>
-            <!-- Newest first within each subsection. Dates are MM.YY. -->
-            <div class="writing-group writing-group--feminism">
-              <h3 class="group-title">On Feminism &amp; Sexuality</h3>
-              <ul class="papers">
-                <li>
-                  <span class="when">12.25</span>
-                  <h4 class="title"><a href="writing/audre-lorde-erotic.html">“When we begin to live from within
-                      outward”</a></h4>
-                  <p class="desc">Audre Lorde’s erotic as individual and coalitional power.</p>
-                </li>
-                <li>
-                  <span class="when">11.25</span>
-                  <h4 class="title"><a href="writing/deviant-bodies.html">Marking “Deviant” Bodies</a></h4>
-                  <p class="desc">Seminar remarks and questions on cisness, transness, and controlling images.</p>
-                </li>
-                <li>
-                  <span class="when">04.25</span>
-                  <h4 class="title"><a href="writing/persephone-press.html">Principles or Pragmatics</a></h4>
-                  <p class="desc">An archival history of Persephone Press and its white lesbian feminism.</p>
-                </li>
-              </ul>
+            <div class="w-statement">
+              <p class="w-lead">I grapple with political theory to understand the principles that go unnoticed and govern
+                our perceptions, conceptions, and relationships.</p>
+              <p>My primary medium is writing, though I also enjoy talking and wish to do more of it — see my bilingual
+                podcast on classic literature, a passion project I started with my best friend from high school.</p>
             </div>
-            <div class="writing-group writing-group--poststructural">
-              <h3 class="group-title">On Poststructural Thought</h3>
-              <ul class="papers">
-                <li>
-                  <span class="when">05.26</span>
-                  <h4 class="title"><a href="writing/human-rights-digital-age.html">Connectivity as a Universal
-                      Aspiration</a></h4>
-                  <p class="desc">How the digital age is reshaping what human rights mean.</p>
-                </li>
-                <li>
-                  <span class="when">03.26</span>
-                  <h4 class="title"><a href="writing/guenther-posthumanism.html">Guenther &amp; the Questionable
-                      Necessity of Posthumanist Discourse</a></h4>
-                  <p class="desc">Naming carceral violence needs both dehumanization and deanimalization.</p>
-                </li>
-                <li>
-                  <span class="when">12.25</span>
-                  <h4 class="title"><a href="writing/city-of-sadness.html">Remembrance, Recreation, and
-                      Representation</a></h4>
-                  <p class="desc">Postcolonial identity in Taiwan through <em>A City of Sadness</em>.</p>
-                </li>
-              </ul>
+
+            <!-- Click a theme to show only its pieces. Newest first; dates are MM.YY.
+                 Each row's data-topic must match one of the buttons' data-topic. -->
+            <div class="w-filters" role="group" aria-label="Show writing by theme">
+              <button class="w-chip" type="button" data-topic="all" aria-pressed="true">All</button>
+              <button class="w-chip" type="button" data-topic="feminism" aria-pressed="false"><svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.9 14.47 9.5h7.99l-6.47 4.7 2.48 7.6L12 17.1l-6.47 4.7 2.48-7.6-6.47-4.7h7.99Z" /></svg>On Feminism
+                &amp; Sexuality</button>
+              <button class="w-chip" type="button" data-topic="poststructural" aria-pressed="false">On Poststructural
+                Thought</button>
+              <button class="w-chip" type="button" data-topic="literature" aria-pressed="false">On Literature</button>
             </div>
-            <div class="writing-group writing-group--literature">
-              <h3 class="group-title">On Literature</h3>
-              <ul class="papers">
-                <li>
-                  <span class="when">12.24</span>
-                  <h4 class="title"><a href="writing/authorial-intention.html">Authorial Intention and Literary
-                      Meaning</a></h4>
-                  <p class="desc">When should an author’s intention shape what a work means?</p>
-                </li>
-                <!-- TODO: add the podcast's name, date and a link once it's ready. -->
-                <li>
+            <ul class="papers" id="writing-list">
+                <!-- TODO: add the podcast’s name, date and a link once it’s ready. -->
+                <li data-topic="literature">
                   <span class="when soon">Soon</span>
-                  <h4 class="title soon">A Podcast on Literature</h4>
+                  <h3 class="title soon">A Bilingual Podcast on Classic Literature</h3>
                   <p class="desc">Conversations on books and the philosophy of literature.</p>
                 </li>
-              </ul>
-            </div>
+                <li data-topic="poststructural">
+                  <span class="when">05.26</span>
+                  <h3 class="title"><a href="writing/human-rights-digital-age.html">Connectivity as a Universal Aspiration</a></h3>
+                  <p class="desc">How the digital age is reshaping what human rights mean.</p>
+                </li>
+                <li data-topic="poststructural">
+                  <span class="when">03.26</span>
+                  <h3 class="title"><a href="writing/guenther-posthumanism.html">Guenther &amp; the Questionable Necessity of Posthumanist Discourse</a></h3>
+                  <p class="desc">Naming carceral violence needs both dehumanization and deanimalization.</p>
+                </li>
+                <li data-topic="feminism">
+                  <span class="mark"><svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.9 14.47 9.5h7.99l-6.47 4.7 2.48 7.6L12 17.1l-6.47 4.7 2.48-7.6-6.47-4.7h7.99Z" /></svg><span class="sr-only"> (On Feminism &amp; Sexuality)</span></span>
+                  <span class="when">12.25</span>
+                  <h3 class="title"><a href="writing/audre-lorde-erotic.html">“When we begin to live from within outward”</a></h3>
+                  <p class="desc">Audre Lorde’s erotic as individual and coalitional power.</p>
+                </li>
+                <li data-topic="poststructural">
+                  <span class="when">12.25</span>
+                  <h3 class="title"><a href="writing/city-of-sadness.html">Remembrance, Recreation, and Representation</a></h3>
+                  <p class="desc">Postcolonial identity in Taiwan through <em>A City of Sadness</em>.</p>
+                </li>
+                <li data-topic="feminism">
+                  <span class="mark"><svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.9 14.47 9.5h7.99l-6.47 4.7 2.48 7.6L12 17.1l-6.47 4.7 2.48-7.6-6.47-4.7h7.99Z" /></svg><span class="sr-only"> (On Feminism &amp; Sexuality)</span></span>
+                  <span class="when">11.25</span>
+                  <h3 class="title"><a href="writing/deviant-bodies.html">Marking “Deviant” Bodies</a></h3>
+                  <p class="desc">Seminar remarks and questions on cisness, transness, and controlling images.</p>
+                </li>
+                <li data-topic="feminism">
+                  <span class="mark"><svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.9 14.47 9.5h7.99l-6.47 4.7 2.48 7.6L12 17.1l-6.47 4.7 2.48-7.6-6.47-4.7h7.99Z" /></svg><span class="sr-only"> (On Feminism &amp; Sexuality)</span></span>
+                  <span class="when">04.25</span>
+                  <h3 class="title"><a href="writing/persephone-press.html">Principles or Pragmatics</a></h3>
+                  <p class="desc">An archival history of Persephone Press and its white lesbian feminism.</p>
+                </li>
+                <li data-topic="literature">
+                  <span class="when">12.24</span>
+                  <h3 class="title"><a href="writing/authorial-intention.html">Authorial Intention and Literary Meaning</a></h3>
+                  <p class="desc">When should an author’s intention shape what a work means?</p>
+                </li>
+            </ul>
             <button class="fold-close" type="button" aria-controls="writing-body">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                 stroke-linejoin="round" aria-hidden="true">
@@ -1686,66 +1884,28 @@
       <div class="fold-body" id="presentations-body">
         <div class="fold-inner">
           <div class="fold-content">
-            <ul class="entries">
-
-              <li class="entry entry--text">
-                <div class="entry-text">
-                  <span class="dates">2026</span>
-                  <h3>Policy &amp; Advocacy Around the World</h3>
-                  <div class="where">Tanner Conference, Wellesley College</div>
-                </div>
-              </li>
-
-              <li class="entry">
-                <div class="entry-text">
-                  <span class="dates">2025</span>
-                  <h3>EthicsBot: Ethics at the Heart and at the Start</h3>
-                  <div class="where">PRIM&amp;R Symposium</div>
-                  <p class="people">With Eni Mustafaraj and Julie Walsh, Wellesley College</p>
-                  <div class="entry-links">
-                    <a href="1218%20PRIM%26R%20EthicsBot%20Presentation.pdf" target="_blank" rel="noopener">View the
-                      slides (PDF) →</a>
-                  </div>
-                </div>
-                <div class="entry-side">
-                  <a class="entry-media" href="1218%20PRIM%26R%20EthicsBot%20Presentation.pdf" target="_blank"
-                    rel="noopener" aria-label="Open the PRIM&amp;R slides (PDF)">
-                    <img src="primr.png" alt="" loading="lazy">
-                  </a>
-                  <div class="tags">
-                    <span class="tag">Research Ethics</span>
-                    <span class="tag">HAI</span>
-                  </div>
-                </div>
-              </li>
-
-              <li class="entry">
-                <div class="entry-text">
-                  <span class="dates">2025</span>
-                  <h3>EthicsBot: Scaling Ethical Support for Computer Science Research</h3>
-                  <div class="where">Consortium for Computing Sciences in Colleges, Northeast Region (CCSCNE) · Amherst,
-                    MA</div>
-                </div>
-                <div class="entry-side">
-                  <a class="entry-media" href="ccscne.png" target="_blank" rel="noopener"
-                    aria-label="Open the CCSCNE poster full size">
-                    <img src="ccscne.png" alt="" loading="lazy">
-                  </a>
-                  <div class="tags">
-                    <span class="tag">Research Ethics</span>
-                    <span class="tag">Poster</span>
-                  </div>
-                </div>
-              </li>
-
-              <li class="entry entry--text">
-                <div class="entry-text">
-                  <span class="dates">2025</span>
-                  <h3>Problem Solving in Computing Ethics</h3>
-                  <div class="where">Tanner Conference, Wellesley College</div>
-                </div>
-              </li>
-
+            <!-- Newest first. A title with a link opens the slides or poster directly. -->
+            <ul class="papers">
+                <li>
+                  <span class="when">2026</span>
+                  <h3 class="title">Policy &amp; Advocacy Around the World</h3>
+                  <p class="desc">Tanner Conference, Wellesley College</p>
+                </li>
+                <li>
+                  <span class="when">2025</span>
+                  <h3 class="title"><a href="1218%20PRIM%26R%20EthicsBot%20Presentation.pdf" target="_blank" rel="noopener">EthicsBot: Ethics at the Heart and at the Start<span class="ext" aria-hidden="true">↗</span></a></h3>
+                  <p class="desc">Slides · PRIM&amp;R Symposium, with Eni Mustafaraj and Julie Walsh</p>
+                </li>
+                <li>
+                  <span class="when">2025</span>
+                  <h3 class="title"><a href="ccscne.png" target="_blank" rel="noopener">EthicsBot: Scaling Ethical Support for Computer Science Research<span class="ext" aria-hidden="true">↗</span></a></h3>
+                  <p class="desc">Poster · Consortium for Computing Sciences in Colleges, Northeast Region (CCSCNE), Amherst, MA</p>
+                </li>
+                <li>
+                  <span class="when">2025</span>
+                  <h3 class="title">Problem Solving in Computing Ethics</h3>
+                  <p class="desc">Tanner Conference, Wellesley College</p>
+                </li>
             </ul>
             <button class="fold-close" type="button" aria-controls="presentations-body">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -2114,8 +2274,20 @@
   </main>
 
   <footer>
-    <div class="wrap">© 2026 Zijing (Crystal) Zhao · Last updated November 2026</div>
+    <div class="wrap">© 2026 Zijing (Crystal) Zhao · Last updated December 2026</div>
   </footer>
+
+  <!-- Full-size view for the images on the Research cards. -->
+  <dialog class="lightbox" id="lightbox" aria-label="Enlarged image">
+    <button class="lightbox-close" type="button" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        aria-hidden="true">
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
+      </svg>
+    </button>
+    <img alt="">
+  </dialog>
 
   <script>
     (function () {
@@ -2161,48 +2333,56 @@
       openFromHash();
       window.addEventListener('hashchange', openFromHash);
 
-      /* ---------- Research: flip cards + arrows ---------- */
-      var rTrack = document.querySelector('.r-track');
-      if (rTrack) {
-        var rCards = Array.prototype.slice.call(rTrack.querySelectorAll('.r-card'));
-        var rPrev = document.querySelector('.r-prev');
-        var rNext = document.querySelector('.r-next');
-        var rIndex = 1; // start past the first (Albright) card, so it waits off to the left
+      /* ---------- Card rows (Research, Presentations): arrows + flipping ---------- */
+      Array.prototype.forEach.call(document.querySelectorAll('.r-carousel'), function (carousel) {
+        var track = carousel.querySelector('.r-track');
+        var cards = Array.prototype.slice.call(track.querySelectorAll('.r-card'));
+        var prev = carousel.querySelector('.r-prev');
+        var next = carousel.querySelector('.r-next');
+        // data-start="1" on Research keeps the first (Albright) card waiting off to the left.
+        var index = parseInt(carousel.getAttribute('data-start'), 10) || 0;
 
-        function perView() { return parseInt(getComputedStyle(rTrack).getPropertyValue('--per'), 10) || 3; }
+        function perView() { return parseInt(getComputedStyle(track).getPropertyValue('--per'), 10) || 3; }
 
         function showFrom(i, smooth) {
           var per = perView();
-          var max = Math.max(0, rCards.length - per);
-          rIndex = Math.max(0, Math.min(i, max));
-          var step = rCards.length > 1 ? rCards[1].offsetLeft - rCards[0].offsetLeft : 0;
-          rTrack.scrollTo({ left: rIndex * step, behavior: smooth && !reduceMotion ? 'smooth' : 'auto' });
-          rPrev.disabled = rIndex === 0;
-          rNext.disabled = rIndex === max;
+          var max = Math.max(0, cards.length - per);
+          index = Math.max(0, Math.min(i, max));
+          var step = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : 0;
+          track.scrollTo({ left: index * step, behavior: smooth && !reduceMotion ? 'smooth' : 'auto' });
+          prev.disabled = index === 0;
+          next.disabled = index === max;
+          // Hide the arrows altogether when every card already fits.
+          carousel.querySelector('.r-controls').hidden = max === 0;
           // Cards out of view can't be tabbed to.
-          rCards.forEach(function (card, k) { card.inert = k < rIndex || k >= rIndex + per; });
+          cards.forEach(function (card, k) { card.inert = k < index || k >= index + per; });
         }
 
-        rPrev.addEventListener('click', function () { showFrom(rIndex - 1, true); });
-        rNext.addEventListener('click', function () { showFrom(rIndex + 1, true); });
-        // Re-align when the layout changes (e.g. 3 cards per row on desktop, 2 on tablets, 1 on phones).
+        prev.addEventListener('click', function () { showFrom(index - 1, true); });
+        next.addEventListener('click', function () { showFrom(index + 1, true); });
+        // Re-align when the layout changes (3 cards per row on desktop, 2 on tablets, 1 on phones).
         if ('ResizeObserver' in window) {
-          new ResizeObserver(function () { showFrom(rIndex, false); }).observe(rTrack);
+          new ResizeObserver(function () { showFrom(index, false); }).observe(track);
         } else {
-          window.addEventListener('resize', function () { showFrom(rIndex, false); });
+          window.addEventListener('resize', function () { showFrom(index, false); });
         }
-        showFrom(rIndex, false);
+        showFrom(index, false);
 
-        rCards.forEach(function (card) {
+        cards.forEach(function (card) {
           var front = card.querySelector('.r-front');
           var back = card.querySelector('.r-back');
+          if (!front || !back) return; // Cards without a back don't flip.
+          var frame = back.querySelector('iframe[data-src]');
 
           function flip(toBack) {
             card.classList.toggle('is-flipped', toBack);
+            // Load embedded slides the first time the card is turned over.
+            if (toBack && frame && !frame.src) frame.src = frame.getAttribute('data-src');
             front.setAttribute('aria-expanded', String(toBack));
             front.inert = toBack;
             back.inert = !toBack;
-            (toBack ? back : front).focus({ preventScroll: true });
+            // The face turning away stays visible until halfway through the flip, so wait before moving focus.
+            setTimeout(function () { (toBack ? back : front).focus({ preventScroll: true }); }, reduceMotion ? 0 : 260);
           }
           back.inert = true;
 
@@ -2210,10 +2390,37 @@
           card.querySelector('.r-flipback').addEventListener('click', function () { flip(false); });
           // Clicking anywhere on the back (except a link) flips it back too.
           back.addEventListener('click', function (e) {
-            if (!e.target.closest('a, .r-flipback')) flip(false);
+            if (!e.target.closest('a, button, iframe')) flip(false);
           });
         });
-      }
+      });
+
+      /* ---------- Enlarge a card image ---------- */
+      var lightbox = document.getElementById('lightbox');
+      var lightboxImg = lightbox.querySelector('img');
+      Array.prototype.forEach.call(document.querySelectorAll('.r-zoom'), function (btn) {
+        btn.addEventListener('click', function () {
+          lightboxImg.src = btn.getAttribute('data-src');
+          lightboxImg.alt = btn.getAttribute('data-alt');
+          lightbox.showModal();
+        });
+      });
+      // Any click closes it (the image, the backdrop or the × button); Escape works too.
+      lightbox.addEventListener('click', function () { lightbox.close(); });
+
+      /* ---------- Writing: show one theme at a time ---------- */
+      var chips = Array.prototype.slice.call(document.querySelectorAll('.w-chip'));
+      var pieces = Array.prototype.slice.call(document.querySelectorAll('#writing-list li'));
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var topic = chip.getAttribute('data-topic');
+          chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
+          pieces.forEach(function (li) {
+            li.hidden = topic !== 'all' && li.getAttribute('data-topic') !== topic;
+          });
+        });
+      });
+
       /* ---------- Star menu ---------- */
       var menuBtn = document.querySelector('.menu-toggle');
       var menu = document.getElementById('site-menu');
