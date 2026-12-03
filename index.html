@@ -219,7 +219,7 @@
 
     /* ---------- About (home) ---------- */
     #about {
-      padding: 64px 0 72px;
+      padding: 40px 0 28px;
     }
 
     .about-head h1 {
@@ -233,7 +233,7 @@
 
     .about-head .tagline {
       color: var(--muted);
-      margin: 0 0 36px;
+      margin: 0 0 24px;
       font-size: 1rem;
     }
 
@@ -254,8 +254,9 @@
     .about-photo img {
       width: 100%;
       height: auto;
-      aspect-ratio: 4 / 5;
+      aspect-ratio: 1 / 1;
       object-fit: cover;
+      object-position: 50% 60%;
       border-radius: 8px;
       display: block;
       background: var(--accent-soft);
@@ -264,15 +265,15 @@
     .contact-links {
       display: flex;
       justify-content: center;
-      gap: 14px;
-      margin-top: 14px;
+      gap: 18px;
+      margin-top: 10px;
     }
 
     .contact-links a {
       display: grid;
       place-items: center;
-      width: 40px;
-      height: 40px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
       text-decoration: none;
       transition: background-color var(--t);
@@ -280,6 +281,11 @@
 
     .contact-links a:hover {
       background: var(--accent-soft);
+    }
+
+    .contact-links svg {
+      width: 28px;
+      height: 28px;
     }
 
     .bio p {
@@ -314,25 +320,15 @@
       height: 16px;
     }
 
-    .about-photo .btn {
-      width: 100%;
-      margin-top: 14px;
-    }
 
-    .cv-meta {
-      color: var(--muted);
-      font-size: 0.8rem;
-      margin: 8px 0 0;
-      text-align: center;
-    }
 
     /* ---------- Collapsible sections ---------- */
     .fold {
-      padding: 28px 0;
+      padding: 12px 0;
     }
 
     .fold+.fold {
-      margin-top: 8px;
+      margin-top: 0;
     }
 
     .fold h2 {
@@ -344,9 +340,9 @@
     .fold-toggle {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 12px;
       width: 100%;
-      padding: 14px 0;
+      padding: 8px 0;
       background: none;
       border: 0;
       cursor: pointer;
@@ -362,7 +358,7 @@
     }
 
     .fold-toggle .rule.short {
-      flex: 0 0 28px;
+      flex: 0 0 20px;
     }
 
     .fold-toggle .rule.long {
@@ -372,11 +368,12 @@
     .fold-label {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
+      gap: 8px;
       font-family: var(--serif);
       font-weight: 600;
-      font-size: 1.7rem;
-      letter-spacing: -0.01em;
+      font-size: 1.6rem;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
       transition: transform var(--t), color var(--t);
     }
 
@@ -427,7 +424,7 @@
 
     /* Side padding leaves room for cards that grow on hover. */
     .fold-content {
-      padding: 28px 12px 8px;
+      padding: 18px 12px 8px;
       margin: 0 -12px;
     }
 
@@ -1390,7 +1387,7 @@
 
     @media (max-width: 720px) {
       #about {
-        padding: 44px 0 52px;
+        padding: 28px 0 20px;
       }
 
       .about-head {
@@ -1503,9 +1500,10 @@
           <li><a href="#research"><span class="plus" aria-hidden="true">+</span>Research</a></li>
           <li><a href="#writing"><span class="plus" aria-hidden="true">+</span>Writing</a></li>
           <li><a href="#presentations"><span class="plus" aria-hidden="true">+</span>Presentations</a></li>
-          <li><a href="#movement"><span class="plus" aria-hidden="true">+</span>Movement</a></li>
+          <!-- Movement is hidden from the menu for now; remove these comment marks to bring it back.
+          <li><a href="#movement"><span class="plus" aria-hidden="true">+</span>Movement</a></li> -->
           <li class="divider" role="presentation"></li>
-          <li><a href="cv.pdf" download="Zhao_Crystal_CV.pdf"><span class="plus" aria-hidden="true"></span>CV (PDF)</a>
+          <li><a href="cv.pdf"><span class="plus" aria-hidden="true"></span>CV (PDF)</a>
           </li>
         </ul>
       </nav>
@@ -1546,16 +1544,6 @@
               </svg>
             </a>
           </div>
-          <a class="btn" id="cv" href="cv.pdf" download="Zhao_Crystal_CV.pdf">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-              stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 3v12" />
-              <path d="m7 10 5 5 5-5" />
-              <path d="M5 21h14" />
-            </svg>
-            Download CV (PDF)
-          </a>
-          <p class="cv-meta">Last updated December 2026</p>
         </div>
         <div class="bio">
           <p>
@@ -1812,11 +1800,10 @@
               <button class="w-chip" type="button" data-topic="literature" aria-pressed="false">On Literature</button>
             </div>
             <ul class="papers" id="writing-list">
-                <!-- TODO: add the podcast’s name, date and a link once it’s ready. -->
                 <li data-topic="literature">
-                  <span class="when soon">Soon</span>
-                  <h3 class="title soon">A Bilingual Podcast on Classic Literature</h3>
-                  <p class="desc">Conversations on books and the philosophy of literature.</p>
+                  <span class="when">2024–</span>
+                  <h3 class="title"><a href="writing/podcast.html">ReView 愉閱</a></h3>
+                  <p class="desc">A bilingual podcast on Classic Literature</p>
                 </li>
                 <li data-topic="poststructural">
                   <span class="when">05.26</span>
